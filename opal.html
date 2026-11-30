@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Опал - анонимный мессенджер без номера и без наших серверов</title>
+<meta name="description" content="Опал - третий камень: анонимный мессенджер без номера телефона и своих серверов, сквозное шифрование и Tor внутри. Бесплатный, с открытым кодом.">
+<meta property="og:title" content="Опал - анонимный мессенджер без номера и без наших серверов">
+<meta property="og:description" content="Опал - третий камень: анонимный мессенджер без номера телефона и своих серверов, сквозное шифрование и Tor внутри. Бесплатный, с открытым кодом.">
+<meta property="og:image" content="assets/img/social-preview.jpg">
+<meta name="theme-color" content="#121316">
+<link rel="alternate" hreflang="ru" href="opal.html">
+<link rel="alternate" hreflang="en" href="en/opal.html">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/adamant.css">
+</head>
+<body data-theme="opal">
+<header class="top"><div class="wrap">
+<a class="brand" href="opal.html" aria-label="Опал"><img class="ruby" src="assets/img/opal.webp" alt="" width="256" height="256"><span>ОПАЛ</span></a>
+<nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="stones.html">Камни</a><a href="odem.html">Одем</a><a href="adamant.html">Адамант</a><a href="opal.html" aria-current="page">Опал</a><a href="kira.html">Кира</a><a href="demo.html">Демо</a></nav>
+<a class="lang" href="en/opal.html" hreflang="en" lang="en" title="English">EN</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Третий камень</p>
+<h1 class="title">ОПАЛ</h1>
+<p class="tag">Самый хрупкий из камней: от грубого прикосновения он рассыпается без следа. Здесь хрупкость и есть защита.</p>
+<div class="actions">
+<a class="btn" href="https://github.com/datadiver-ru/opal" rel="noopener noreferrer">Открытый код на GitHub</a>
+<a class="btn ghost" href="#how">Как устроен</a>
+</div>
+<p class="muted">В разработке, готовых сборок пока нет. Сначала Windows и Android. Дату выхода не обещаем.</p>
+</div></section>
+
+<section class="flush"><div class="wrap">
+<article class="card product">
+<div class="shot"><img src="assets/img/opal-pin.webp" alt="Окно Опала: вход по PIN на фоне пещеры с опаловыми прожилками" width="700" height="800" loading="lazy"><span class="veil">Вход по PIN</span></div>
+<div class="body">
+<span class="status">Скоро · Windows и Android</span>
+<h2 class="mt">Анонимный мессенджер без номера и без наших серверов</h2>
+<ul class="ticks">
+<li>Ни номера телефона, ни логина: контакт добавляется только по личному приглашению, QR-коду или ссылке. Каталога пользователей нет.</li>
+<li>Своих серверов у нас нет: зашифрованные сообщения идут через публичные Nostr-релеи, и релеи видят только одинаковый по размеру шум.</li>
+<li>Tor встроен в программу. Если Tor заблокирован, Опал сам подбирает мосты: obfs4, Snowflake, WebTunnel.</li>
+<li>Сквозное шифрование с прямой секретностью, в группах до 50 человек тоже.</li>
+<li>На устройстве лежит только шифр: ключ собирается из PIN и ключа устройства.</li>
+<li>Бесплатный, с открытым кодом, без рекламы и урезанных версий.</li>
+</ul>
+</div>
+</article>
+</div></section>
+
+<section id="how"><div class="wrap">
+<p class="eyebrow">Как устроен</p>
+<h2>Хрупкость как защита</h2>
+<p class="lead">Опал не хранит лишнего и умеет исчезать. Вот что это значит на деле.</p>
+<div class="grid2">
+<div class="card"><div class="k">Исчезающие сообщения</div><p>Включены по умолчанию. Фото, видео и голосовые очищаются от метаданных, файлы шифруются отдельным ключом. Черновики живут только в памяти.</p></div>
+<div class="card"><div class="k">PIN под принуждением</div><p>Кроме обычного PIN есть второй, ложный. Если вас заставили открыть телефон, ложный PIN открывает пустой Опал и может тихо стереть настоящие данные. На Android можно ещё замаскировать иконку под калькулятор или заметки.</p></div>
+<div class="card"><div class="k">«Расколоть камень»</div><p>Одна кнопка уничтожает всё: сначала ключи, потом файлы. Без ключа зашифрованные данные уже не прочитать, даже если что-то осталось на диске.</p></div>
+<div class="card"><div class="k">Чего Опал не обещает - честно</div><p>Не защитит от того, кто держит ваш разблокированный телефон, от вредоносной программы на устройстве и от собеседника, который сам покажет переписку. Это ранняя версия, внешнего аудита кода ещё не было.</p></div>
+</div>
+</div></section>
+
+<section class="flush"><div class="wrap">
+<figure class="wide-shot"><img src="assets/img/opal-chat.webp" alt="Окно Опала: список чатов и переписка с исчезающими сообщениями, контакты выдуманные" width="1280" height="800" loading="lazy"></figure>
+<figure class="wide-shot"><img src="assets/img/opal-bridges.webp" alt="Экран «Мосты» в Опале: обход блокировок, выбор страны, мосты от контактов" width="1280" height="485" loading="lazy"><span class="veil">Экран «Мосты»</span></figure>
+<p class="muted">Скриншоты сняты в тестовом режиме: контакты выдуманные, сообщения шли через локальный тестовый релей. Поэтому в строке статуса написано «напрямую, без Tor». В обычной работе Опал подключается через Tor.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Проверьте сами</p>
+<h2>Открытый код</h2>
+<div class="prose">
+<p>Весь код Опала открыт на <a href="https://github.com/datadiver-ru/opal" rel="noopener noreferrer">GitHub</a> под лицензией Apache-2.0. Ядро написано на Rust, приложение - на Flutter. В репозитории есть описание архитектуры и угроз, автотесты и демо: два клиента переписываются через Tor.</p>
+<p>Нашли уязвимость? Сообщите закрыто: на странице репозитория Security → Report a vulnerability. Отчёт видят только сопровождающие.</p>
+</div>
+</div></section>
+
+<section class="band" data-theme="opal"><div class="wrap split rev">
+<div class="avatar"><img src="assets/img/kira-shadow.webp" alt="Кира в тёмном плаще с опаловой подкладкой, в пещере с опаловыми прожилками" width="640" height="640"></div>
+<div>
+<p class="eyebrow">Хранительница камня</p>
+<p class="manifest">Опал стережёт Кира в плаще из тени. Её не видно, и ваших сообщений тоже: <em>их не хранит никто, кроме вас</em>.</p>
+<p class="muted">Опалу нужен интернет, это мессенджер. Сообщения идут через Tor, без наших серверов.</p>
+</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Ядро будет открыто. Приватность бесплатна.</p>
+<p>Связь: <a href="mailto:data.diver.ru@gmail.com">data.diver.ru@gmail.com</a> · <a href="https://t.me/data_diver_ru" rel="noopener noreferrer">Telegram @data_diver_ru</a></p>
+<p>Читать: <a href="https://t.me/datadiver_ru" rel="noopener noreferrer">канал «Кира · Data Diver»</a> · <a href="https://www.linkedin.com/in/datadiverru" rel="noopener noreferrer">LinkedIn</a></p>
+<p>Сайт без счётчиков, cookies и внешних запросов.</p>
+</div></footer>
+</body>
+</html>

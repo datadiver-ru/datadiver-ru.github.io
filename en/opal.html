@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Opal - an anonymous messenger with no phone number and no servers of ours</title>
+<meta name="description" content="Opal is the third stone: an anonymous messenger with no phone number and no servers of ours, end-to-end encryption and Tor built in. Free and open source.">
+<meta property="og:title" content="Opal - an anonymous messenger with no phone number and no servers of ours">
+<meta property="og:description" content="Opal is the third stone: an anonymous messenger with no phone number and no servers of ours, end-to-end encryption and Tor built in. Free and open source.">
+<meta property="og:image" content="../assets/img/social-preview.jpg">
+<meta name="theme-color" content="#121316">
+<link rel="alternate" hreflang="ru" href="../opal.html">
+<link rel="alternate" hreflang="en" href="opal.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/adamant.css">
+</head>
+<body data-theme="opal">
+<header class="top"><div class="wrap">
+<a class="brand" href="opal.html" aria-label="Opal"><img class="ruby" src="../assets/img/opal.webp" alt="" width="256" height="256"><span>OPAL</span></a>
+<nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="stones.html">Stones</a><a href="odem.html">Odem</a><a href="adamant.html">Adamant</a><a href="opal.html" aria-current="page">Opal</a><a href="kira.html">Kira</a><a href="demo.html">Demo</a></nav>
+<a class="lang" href="../opal.html" hreflang="ru" lang="ru" title="Русский">RU</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">The third stone</p>
+<h1 class="title">OPAL</h1>
+<p class="tag">The most fragile of stones: handle it roughly and it crumbles without a trace. Here fragility is the protection.</p>
+<div class="actions">
+<a class="btn" href="https://github.com/datadiver-ru/opal" rel="noopener noreferrer">Source code on GitHub</a>
+<a class="btn ghost" href="#how">How it works</a>
+</div>
+<p class="muted">In development, no builds yet. Windows and Android first. No release date promised.</p>
+</div></section>
+
+<section class="flush"><div class="wrap">
+<article class="card product">
+<div class="shot"><img src="../assets/img/opal-pin.webp" alt="Opal window: PIN sign-in over a cave with glowing opal veins" width="700" height="800" loading="lazy"><span class="veil">PIN sign-in</span></div>
+<div class="body">
+<span class="status">Coming soon · Windows and Android</span>
+<h2 class="mt">An anonymous messenger with no phone number and no servers of ours</h2>
+<ul class="ticks">
+<li>No phone number, no login: you add a contact only by a personal invitation, a QR code or a link. There is no user directory.</li>
+<li>We run no servers: encrypted messages travel through public Nostr relays, and the relays see only same-sized noise.</li>
+<li>Tor is built in. If Tor is blocked, Opal picks bridges by itself: obfs4, Snowflake, WebTunnel.</li>
+<li>End-to-end encryption with forward secrecy, in groups of up to 50 people too.</li>
+<li>Only ciphertext is kept on the device: the key is made from your PIN and a device key.</li>
+<li>Free and open source, with no ads and no cut-down editions.</li>
+</ul>
+</div>
+</article>
+</div></section>
+
+<section id="how"><div class="wrap">
+<p class="eyebrow">How it works</p>
+<h2>Fragility as protection</h2>
+<p class="lead">Opal keeps nothing extra and knows how to disappear. Here is what that means in practice.</p>
+<div class="grid2">
+<div class="card"><div class="k">Disappearing messages</div><p>On by default. Photos, videos and voice messages are stripped of metadata, files are encrypted with a separate key. Drafts live only in memory.</p></div>
+<div class="card"><div class="k">Duress PIN</div><p>Besides your usual PIN there is a second, decoy one. If you are forced to unlock your phone, the decoy PIN opens an empty Opal and can quietly wipe the real data. On Android you can also disguise the icon as a calculator or notes.</p></div>
+<div class="card"><div class="k">“Shatter the stone”</div><p>One button destroys everything: keys first, then files. Without the key the encrypted data cannot be read, even if something is left on the disk.</p></div>
+<div class="card"><div class="k">What Opal does not promise - honestly</div><p>It will not protect you from someone holding your unlocked phone, from malware on the device, or from a contact who shows the chat themselves. This is an early version and the code has not had an external audit yet.</p></div>
+</div>
+</div></section>
+
+<section class="flush"><div class="wrap">
+<figure class="wide-shot"><img src="../assets/img/opal-chat.webp" alt="Opal window: chat list and a chat with disappearing messages, contacts are made up" width="1280" height="800" loading="lazy"></figure>
+<figure class="wide-shot"><img src="../assets/img/opal-bridges.webp" alt="The Bridges screen in Opal: getting around blocks, choosing a country, bridges from contacts" width="1280" height="485" loading="lazy"><span class="veil">Bridges screen</span></figure>
+<p class="muted">The screenshots were taken in test mode, in the Russian interface: the contacts are made up and messages went through a local test relay. That is why the status line says “direct, without Tor”. In normal use Opal connects over Tor.</p>
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Check it yourself</p>
+<h2>Open source</h2>
+<div class="prose">
+<p>All of Opal's code is open on <a href="https://github.com/datadiver-ru/opal" rel="noopener noreferrer">GitHub</a> under the Apache-2.0 license. The core is written in Rust, the app in Flutter. The repository has the architecture and threat model, automated tests and a demo of two clients chatting over Tor.</p>
+<p>Found a vulnerability? Report it privately: on the repository page, Security → Report a vulnerability. Only the maintainers see the report.</p>
+</div>
+</div></section>
+
+<section class="band" data-theme="opal"><div class="wrap split rev">
+<div class="avatar"><img src="../assets/img/kira-shadow.webp" alt="Kira in a dark cloak lined with opal, in a cave with glowing opal veins" width="640" height="640"></div>
+<div>
+<p class="eyebrow">Keeper of the stone</p>
+<p class="manifest">Opal is guarded by Kira in a cloak of shadow. You cannot see her, and you cannot see your messages either: <em>nobody keeps them but you</em>.</p>
+<p class="muted">Opal needs the internet, it is a messenger. Messages travel over Tor, with no servers of ours.</p>
+</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>The core will be open. Privacy is free.</p>
+<p>Contact: <a href="mailto:data.diver.ru@gmail.com">data.diver.ru@gmail.com</a> · <a href="https://t.me/data_diver_ru" rel="noopener noreferrer">Telegram @data_diver_ru</a></p>
+<p>Follow: <a href="https://t.me/datadiver_ru" rel="noopener noreferrer">Telegram channel (RU)</a> · <a href="https://www.linkedin.com/in/datadiverru" rel="noopener noreferrer">LinkedIn</a></p>
+<p>No trackers, no cookies, no external requests.</p>
+</div></footer>
+</body>
+</html>
