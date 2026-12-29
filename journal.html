@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AXIOM JOURNAL | AXIOM RITE</title>
+<meta name="description" content="Как приложения работают с данными. Выберите этап на схеме, чтобы увидеть подробности.">
+<meta property="og:title" content="AXIOM JOURNAL | AXIOM RITE">
+<meta property="og:description" content="Как приложения работают с данными. Выберите этап на схеме, чтобы увидеть подробности.">
+<meta property="og:image" content="https://datadiver-ru.github.io/assets/rite/social.jpg">
+<meta name="theme-color" content="#0b0b0e">
+<link rel="alternate" hreflang="ru" href="journal.html">
+<link rel="alternate" hreflang="en" href="en/journal.html">
+<link rel="icon" href="assets/rite/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/adamant.css">
+<link rel="stylesheet" href="assets/rite/rite.css">
+<link rel="stylesheet" href="assets/rite/inside.css">
+<link rel="stylesheet" href="assets/rite/studies.css">
+
+<link rel="stylesheet" href="assets/edition/edition.css">
+</head>
+<body data-theme="graphite" class="studio">
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/rite/mark.svg" alt="" width="38" height="38">AXIOM RITE</a>
+<nav class="nav" aria-label="Разделы"><a href="index.html#work">Проекты</a><a href="index.html#games">Игры</a><a href="index.html#forge">Forge</a><a href="index.html#security">Безопасность</a><a href="#contact">Контакты</a></nav><a class="lang" href="en/journal.html" hreflang="en" lang="en" title="English">EN</a></div></header>
+<nav class="ednav wrap" aria-label="Портфолио"><a href="moonfallen.html">MOONFALLEN</a><a href="fpv.html">FPV Game</a><a href="lab.html">AXIOM LAB</a><a href="journal.html" aria-current="page">Journal</a><a href="projects.html">Паспорта проектов</a></nav><main class="edition wrap" id="main"><div class="edintro"><div class="signature">ENGINEERING / AXIOM BLUEPRINTS</div><h1>AXIOM JOURNAL</h1><p>Как приложения работают с данными. Выберите этап на схеме, чтобы увидеть подробности.</p></div><section id="pocket"><div class="sectitle"><span>Pocket</span><h2>Зачем хранить деньги в копейках</h2></div><p class="essay">Дневной лимит меняется с каждой покупкой. В Pocket суммы хранятся в целых копейках. Так сложение расходов не накапливает ошибки округления. Если до зарплаты десять дней, из 18 000 ₽ нужно зарезервировать 6 000 ₽, на двоих остаётся 1 200 ₽ в день.</p><div class="blueprint"><details open><summary>01 &nbsp; Два телефона</summary><p>PWA принимает расходы даже без связи.</p></details><details ><summary>02 &nbsp; Синхронизация</summary><p>После подключения Cloudflare Workers и D1 объединяют записи партнёров.</p></details><details ><summary>03 &nbsp; Общий лимит</summary><p>Из остатка вычитаются счета. Доступная сумма делится на дни до зарплаты.</p></details></div><div class="links"><a href="https://github.com/FpvPrince/FpvPrince/blob/main/engineering.md#pocket">Инженерный разбор ↗</a></div></section><section id="diver"><div class="sectitle"><span>Data Diver</span><h2>Что видит заказчик во время аудита</h2></div><p class="essay">Число найденных устройств само по себе мало говорит владельцу офиса. Экран проверки связывает каждую находку с устройством. Итоговый отчёт выделяет три приоритета, чтобы владелец мог решить, с чего начать. В открытом примере все данные вымышлены.</p><div class="blueprint"><details open><summary>01 &nbsp; Границы</summary><p>Владелец согласует перечень проверяемых систем.</p></details><details ><summary>02 &nbsp; Экран проверки</summary><p>Клиент следит за ходом работы и видит находки.</p></details><details ><summary>03 &nbsp; Отчёт</summary><p>Оценка от A до E сопровождается планом исправлений.</p></details></div><div class="links"><a href="https://github.com/FpvPrince/FpvPrince/blob/main/engineering.md#diver">Инженерный разбор ↗</a></div></section><section id="nexus"><div class="sectitle"><span>GameDev Nexus</span><h2>Поиск без сети</h2></div><p class="essay">Перед установкой плагина важно знать его лицензию и поддерживаемые версии движка. Эти поля входят в локальный каталог. Список можно открыть без сети и сначала сравнить варианты. Для загрузки выбранного пакета может понадобиться подключение.</p><div class="blueprint"><details open><summary>01 &nbsp; Каталог JSON</summary><p>В каталоге 257 записей о ресурсах.</p></details><details ><summary>02 &nbsp; Сборка</summary><p>Python собирает локальную HTML-страницу и таблицы по разделам.</p></details><details ><summary>03 &nbsp; Поиск</summary><p>Откройте каталог в браузере или используйте инструмент Python.</p></details></div><div class="links"><a href="https://github.com/FpvPrince/FpvPrince/blob/main/engineering.md#nexus">Инженерный разбор ↗</a></div></section></main><footer class="foot" id="contact"><div class="wrap"><a class="seal" href="#main" aria-label="Наверх"><img src="assets/rite/mark.svg" alt="" width="68" height="68"></a><div class="signature">AXIOM RITE &nbsp; / &nbsp; ISHARADJA</div><a class="email" href="mailto:isharadja69@gmail.com">isharadja69@gmail.com</a>
+<div class="links"><a href="https://t.me/data_diver_ru">Telegram ↗</a><a href="https://www.linkedin.com/in/datadiverru">LinkedIn ↗</a><a href="https://github.com/FpvPrince">GitHub ↗</a><a href="https://t.me/datadiver_ru">Канал команды ↗</a></div></div></footer>
+</body></html>
