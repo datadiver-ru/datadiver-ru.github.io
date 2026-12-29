@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'sha256-CrUGmdF4mRr0morLEO3BxYOVklAYTq9wQbxDDBm5voE='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AXIOM RITE · Software, security and games</title>
 <meta name="description" content="Projects by ISHARADJA. Business software, network security and games built with Godot and Unreal Engine.">
@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="../assets/adamant.css">
 <link rel="stylesheet" href="../assets/rite/rite.css">
 <link rel="stylesheet" href="../assets/rite/inside.css">
+<link rel="stylesheet" href="../assets/rite/studies.css">
+<script defer src="../assets/rite/studies.js" integrity="sha256-CrUGmdF4mRr0morLEO3BxYOVklAYTq9wQbxDDBm5voE="></script>
 </head>
 <body data-theme="graphite" class="studio">
 <header class="top"><div class="wrap"><a class="brand" href="#main"><img src="../assets/rite/mark.svg" alt="" width="38" height="38">AXIOM RITE</a>
@@ -29,7 +31,7 @@
 <div class="links"><a class="primary" href="#work">Explore projects &nbsp; ↓</a><a href="https://github.com/FpvPrince">GitHub ↗</a></div></div>
 <label class="instrument"><input type="checkbox" aria-label="Tilt emblem"><span class="plane"><img src="../assets/rite/orbit.svg" alt="" width="720" height="720"><i></i><i></i><img class="crest" src="../assets/rite/mark.svg" width="300" height="300" alt=""></span></label></div></section>
 <div class="wrap">
-<nav id="work" class="directory"><div class="signature">Project index &nbsp; / &nbsp; 11</div><a href="#pocket"><small>01</small>Pocket</a><a href="#odem"><small>02</small>Odem</a><a href="#nexus"><small>03</small>GameDev Nexus</a><a href="#flipper"><small>04</small>Flipper Apps</a><a href="#moonfallen"><small>05</small>MOONFALLEN · Sovereigns</a><a href="#fpv"><small>06</small>FPV Game</a><a href="#forge"><small>07</small>AXIOM FORGE</a><a href="#diver"><small>08</small>Data Diver</a><a href="#adamant"><small>09</small>Adamant</a><a href="#opal"><small>10</small>Opal</a><a href="#toolbox"><small>11</small>Kira’s Toolbox</a><a href="https://github.com/FpvPrince?tab=repositories">GitHub ↗</a></nav>
+<nav id="work" class="directory"><div class="signature">Project index &nbsp; / &nbsp; 17<a href="#studies" class="study-jump">Visual experiments ↓</a></div><a href="#pocket"><small>01</small>Pocket</a><a href="#odem"><small>02</small>Odem</a><a href="#nexus"><small>03</small>GameDev Nexus</a><a href="#flipper"><small>04</small>Flipper Apps</a><a href="#moonfallen"><small>05</small>MOONFALLEN · Sovereigns</a><a href="#fpv"><small>06</small>FPV Game</a><a href="#forge"><small>07</small>AXIOM FORGE</a><a href="#diver"><small>08</small>Data Diver</a><a href="#adamant"><small>09</small>Adamant</a><a href="#opal"><small>10</small>Opal</a><a href="#toolbox"><small>11</small>Kira’s Toolbox</a><a href="#ascii-black-hole"><small>12</small>ASCII Black Hole</a><a href="#ascii-rose"><small>13</small>ASCII Rose</a><a href="#dark-forest"><small>14</small>Dark Forest</a><a href="#creepy-eyes"><small>15</small>Creepy Eyes</a><a href="#cathedral"><small>16</small>Cathedral</a><a href="#familiar"><small>17</small>Familiar</a><a href="https://github.com/FpvPrince?tab=repositories">GitHub ↗</a></nav>
 <section><div class="sectitle"><span>01 &nbsp; / &nbsp; AXIOM SYSTEMS</span><h2>Applications and tools</h2></div>
 <div class="showroom"><a id="pocket" class="entry exhibit" href="https://github.com/FpvPrince/pocket-showcase"><div class="phones" aria-hidden="true"><img loading="lazy" alt="" src="../assets/rite/calendar.png"><img loading="lazy" alt="" src="../assets/rite/today.png"></div><strong>Pocket</strong><span>A shared budget that accounts for bills due before payday.</span><small>PWA · D1</small><b aria-hidden="true">↗</b></a><a id="odem" class="entry exhibit" href="odem.html"><div class="orb ruby" aria-hidden="true"><img class="dial" src="../assets/rite/orbit.svg" alt=""><img class="jewel" alt="" src="../assets/img/ruby.webp"></div><strong>Odem</strong><span>Accounting with local encryption and a transaction log.</span><small>Node.js</small><b aria-hidden="true">↗</b></a></div>
 <a id="nexus" class="entry" href="https://github.com/FpvPrince/gamedev-nexus"><strong>GameDev Nexus</strong><span>Search 257 game development resources offline.</span><small>Python</small><b aria-hidden="true">↗</b></a>
@@ -46,7 +48,28 @@
 <div class="process"><div class="orb mark" aria-hidden="true"><img class="dial" src="../assets/rite/orbit.svg" alt=""><img class="jewel" alt="" src="../assets/rite/mark.svg"></div><div><p class="brief">A virtual office prototype for assigning tasks and reviewing work. Here is how an offline test for Pocket would run.</p><div class="steps"><details open><summary>01 &nbsp; Brief</summary><p>Record an expense offline. Both phones should show the same balance after reconnecting.</p></details><details open><summary>02 &nbsp; Test</summary><p>Disconnect one phone, enter a 500 RUB expense and reconnect.</p></details><details open><summary>03 &nbsp; Review</summary><p>Compare the histories and balances. The expense should appear only once on each phone.</p></details></div></div></div></section>
 <section id="security"><div class="sectitle"><span>04 &nbsp; / &nbsp; AXIOM SECURITY</span><h2>Data and network security</h2></div>
 <div class="showroom secure"><a id="diver" class="entry exhibit" href="https://github.com/FpvPrince/datadiver"><div class="orb radar" aria-hidden="true"><img class="dial" src="../assets/rite/orbit.svg" alt=""><i></i></div><strong>Data Diver</strong><span>An office network assessment with a live customer view and a prioritized report.</span><small>PowerShell</small><b aria-hidden="true">↗</b></a><a id="adamant" class="entry exhibit" href="adamant.html"><div class="orb diamond" aria-hidden="true"><img class="dial" src="../assets/rite/orbit.svg" alt=""><img class="jewel" alt="" src="../assets/img/diamond.webp"></div><strong>Adamant</strong><span>Local security checks for computers and networks.</span><small>Windows</small><b aria-hidden="true">↗</b></a><a id="opal" class="entry exhibit" href="opal.html"><div class="orb opal" aria-hidden="true"><img class="dial" src="../assets/rite/orbit.svg" alt=""><img class="jewel" alt="" src="../assets/img/opal.webp"></div><strong>Opal</strong><span>A messenger that uses Tor and requires no phone number.</span><small>Rust · Flutter</small><b aria-hidden="true">↗</b></a></div><a id="toolbox" class="entry" href="https://github.com/datadiver-ru/kira-toolbox"><strong>Kira’s Toolbox</strong><span>Remove photo metadata, check passwords and review startup programs.</span><small>Python · PowerShell</small><b aria-hidden="true">↗</b></a>
-<div class="links"><a href="stones.html">Stones of privacy →</a><a href="kira.html">About Kira →</a><a href="chronicle.html">Chronicle →</a></div></section>
+<div class="links"><a href="stones.html">Stones of privacy →</a><a href="kira.html">About Kira →</a><a href="#studies">Visual experiments ↓</a><a href="chronicle.html">Chronicle →</a></div></section>
+<section id="studies" aria-labelledby="studies-title">
+<div class="sectitle"><span>05 &nbsp; / &nbsp; VISUAL STUDIES</span><h2 id="studies-title">Visual experiments</h2></div>
+<div class="studies"><article class="study" id="ascii-black-hole">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/ascii-black-hole.jpg" src="../assets/rite/studies/ascii-black-hole.mp4" aria-label="ASCII Black Hole - Light bends around a black hole"></video>
+<a href="https://github.com/FpvPrince/ascii-black-hole"><small>01 &nbsp; / &nbsp; ASCII</small>ASCII Black Hole<b aria-hidden="true">↗</b></a></article>
+<article class="study" id="ascii-rose">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/ascii-rose.jpg" src="../assets/rite/studies/ascii-rose.mp4" aria-label="ASCII Rose - A rose opens above water"></video>
+<a href="https://github.com/FpvPrince/ascii-rose"><small>02 &nbsp; / &nbsp; ASCII</small>ASCII Rose<b aria-hidden="true">↗</b></a></article>
+<article class="study" id="dark-forest">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/dark-forest.jpg" src="../assets/rite/studies/dark-forest.mp4" aria-label="Dark Forest - Lightning illuminates the forest behind the knights"></video>
+<a href="https://github.com/FpvPrince/dark-forest"><small>03 &nbsp; / &nbsp; TERMINAL</small>Dark Forest<b aria-hidden="true">↗</b></a></article>
+<article class="study" id="creepy-eyes">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/creepy-eyes.jpg" src="../assets/rite/studies/creepy-eyes.mp4" aria-label="Creepy Eyes - Eyes made of characters look around"></video>
+<a href="https://github.com/FpvPrince/creepy-eyes"><small>04 &nbsp; / &nbsp; TERMINAL</small>Creepy Eyes<b aria-hidden="true">↗</b></a></article>
+<article class="study" id="cathedral">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/cathedral.jpg" src="../assets/rite/studies/cathedral.mp4" aria-label="Cathedral - Figures approach as the cathedral lights go out"></video>
+<a href="https://github.com/FpvPrince/cathedral"><small>05 &nbsp; / &nbsp; TERMINAL</small>Cathedral<b aria-hidden="true">↗</b></a></article>
+<article class="study" id="familiar">
+<video controls muted loop playsinline preload="none" poster="../assets/rite/studies/familiar.jpg" src="../assets/rite/studies/familiar.mp4" aria-label="Familiar - A desktop companion eats a file"></video>
+<a href="https://github.com/FpvPrince/familiar"><small>06 &nbsp; / &nbsp; WINDOWS</small>Familiar<b aria-hidden="true">↗</b></a></article>
+</div></section>
 </div></main>
 <footer class="foot" id="contact"><div class="wrap"><a class="seal" href="#main" aria-label="Back to top"><img src="../assets/rite/mark.svg" alt="" width="68" height="68"></a><div class="signature">AXIOM RITE &nbsp; / &nbsp; ISHARADJA</div><a class="email" href="mailto:isharadja69@gmail.com">isharadja69@gmail.com</a>
 <div class="links"><a href="https://t.me/data_diver_ru">Telegram ↗</a><a href="https://www.linkedin.com/in/datadiverru">LinkedIn ↗</a><a href="https://github.com/FpvPrince">GitHub ↗</a><a href="https://t.me/datadiver_ru">Team channel ↗</a></div></div></footer>

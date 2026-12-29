@@ -1,0 +1,35 @@
+.studies{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.study{grid-column:span 6;background:#121117;border:1px solid #36323f;min-width:0;transition:border-color .35s}
+.study:hover,.study:focus-within{border-color:#9179af}
+.study:nth-child(-n+2){grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column}
+.study video{display:block;width:100%;aspect-ratio:2.06;object-fit:cover;background:#030305;border-bottom:1px solid #36323f}
+.study:nth-child(-n+2) video{aspect-ratio:9/16;flex:1;min-height:0;object-fit:contain;background:black}
+.study:nth-child(n+5) video{aspect-ratio:1.53;object-position:center 48%}
+.study a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:20px 22px;color:var(--platinum);font:clamp(21px,2.1vw,32px)/1.15 var(--display)}
+.study a:hover{text-decoration:none;color:var(--violet)}
+.study small{grid-column:1/-1;font:11px/1.4 var(--mono);letter-spacing:.14em;color:var(--violet)}
+.study b{font:21px var(--sans);color:var(--violet)}
+.studio #studies .sectitle{flex-wrap:wrap}
+@media(max-width:1050px){
+ .study:nth-child(-n+2){grid-column:span 6;grid-row:auto}
+ .study:nth-child(-n+2) video{aspect-ratio:4/5;flex:auto;object-fit:cover}
+ .study video{aspect-ratio:1.78}
+}
+@media(max-width:700px){
+ .studies{gap:12px}
+ .study{grid-column:1/-1}
+ .study a{padding:15px;font-size:22px}
+ .study:nth-child(-n+2) a{padding:12px 8px;font-size:clamp(17px,4vw,22px)}
+ .study:nth-child(-n+2) video{aspect-ratio:9/16}
+ .study small{font-size:10px;letter-spacing:.06em}
+ .study:nth-child(-n+2) b{display:none}
+}
+@media(max-width:400px){
+ .study:nth-child(-n+2) a{font-size:16px}
+}
+.directory .signature{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:10px}
+.directory .study-jump{border:none;padding:0;letter-spacing:normal;text-transform:none;font:16px var(--sans);color:var(--violet)}
+@media(min-width:1051px){
+ .study:nth-child(-n+2) a{font-size:clamp(21px,1.7vw,25px);padding-inline:16px}
+ .study:nth-child(-n+2) video{object-fit:cover}
+}
