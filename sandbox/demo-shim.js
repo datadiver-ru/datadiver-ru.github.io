@@ -33,7 +33,7 @@
     if (method === 'GET') {
       const key = 'GET ' + keyOf(url);
       if (key in DATA) return json(200, DATA[key]);
-      // Следующие страницы списков пустые; прочие запросы — ответ без отборов по датам.
+      // Следующие страницы списков пустые; прочие запросы - ответ без отборов по датам.
       if (Number(url.searchParams.get('offset')) > 0) return json(200, { items: [], total: 0, offset: 0, limit: 100, users: [] });
       const byPath = Object.keys(DATA).find((k) => k === 'GET ' + path || k.startsWith('GET ' + path + '?'));
       if (byPath) return json(200, DATA[byPath]);
@@ -67,7 +67,7 @@
     b.textContent = MSG.banner;
     b.setAttribute('role', 'note');
     b.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;padding:6px 14px;border-radius:999px;' +
-      'background:rgba(110,10,36,.92);color:#fff;font:12.5px/1.3 "Segoe UI",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none';
+      'background:rgba(66,45,91,.96);color:#fff;font:12.5px/1.3 "Segoe UI",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none';
     document.body.append(b);
   });
 })();

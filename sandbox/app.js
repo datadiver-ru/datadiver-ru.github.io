@@ -2,13 +2,13 @@
 /*
  * Клиент «Одем». Без фреймворков и сторонних скриптов.
  * Безопасность интерфейса: DOM строится только через createElement/textContent (никакого innerHTML),
- * CSP + Trusted Types на сервере запрещают внедрение скриптов, при бездействии — автоблокировка
+ * CSP + Trusted Types на сервере запрещают внедрение скриптов, при бездействии - автоблокировка
  * с очисткой всех данных со страницы.
  */
 (() => {
   // ======================= Язык интерфейса =======================
-  // Исходный язык — русский. Английский словарь — /i18n-en.js (window.ODEM_EN): ключ — русская строка,
-  // в шаблонах подстановки {0}, {1}… Выбор хранится в этом браузере; смена языка — перезагрузкой страницы.
+  // Исходный язык - русский. Английский словарь - /i18n-en.js (window.ODEM_EN): ключ - русская строка,
+  // в шаблонах подстановки {0}, {1}… Выбор хранится в этом браузере; смена языка - перезагрузкой страницы.
   const LANG = (() => {
     let v = null;
     try { v = localStorage.getItem('odem.lang'); } catch { /* хранилище браузера недоступно */ }
@@ -24,7 +24,7 @@
   const fillArgs = (s, args) => s.replace(/\{(\d+)\}/g, (m, i) => (args[i] === undefined ? m : String(args[i])));
   const TF = (key, ...args) => fillArgs(T(key), args);
   document.documentElement.lang = LANG;
-  document.title = T('Одем — закрытая бухгалтерия');
+  document.title = T('Одем - закрытая бухгалтерия');
   try {
     document.cookie = 'odem_lang=' + LANG + '; path=/; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '');
   } catch { /* без cookie выгрузки будут на русском */ }
@@ -130,7 +130,7 @@
   }
 
   function field(label, input, hint) {
-    return h('label', { class: 'field' }, h('span', null, label, hint ? h('span', { class: 'hint' }, ' — ' + hint) : null), input);
+    return h('label', { class: 'field' }, h('span', null, label, hint ? h('span', { class: 'hint' }, ' - ' + hint) : null), input);
   }
 
   function toast(msg, kind = '') {
@@ -243,11 +243,11 @@
   }
   const moneyOrBlank = (k) => (k ? money(k) : '');
 
-  /** Знаков после запятой у валюты счёта: 2, у криптовалют — свои (BTC — 8). */
+  /** Знаков после запятой у валюты счёта: 2, у криптовалют - свои (BTC - 8). */
   const decimalsOf = (cur) => (S.catalog && S.catalog.crypto && S.catalog.crypto[cur]) || 2;
   const isCrypto = (cur) => !!(S.catalog && S.catalog.crypto && S.catalog.crypto[cur]);
 
-  /** «0,015» → 1 500 000 при 8 знаках; null — если не число. */
+  /** «0,015» → 1 500 000 при 8 знаках; null - если не число. */
   function parseUnits(s, dec) {
     if (dec === 2) return parseMoney(s);
     let v = String(s || '').replace(/[\s\u00a0]/g, '');
@@ -273,7 +273,7 @@
 
   function parseMoney(s) {
     s = String(s || '').replace(/[\s\u00a0]/g, '');
-    // В английском запятая — разделитель тысяч (1,234.50); «12,5» без точки всё равно читается как дробь.
+    // В английском запятая - разделитель тысяч (1,234.50); «12,5» без точки всё равно читается как дробь.
     if (LANG === 'en' && (s.includes('.') || !/,\d{1,2}$/.test(s))) s = s.replace(/,/g, '');
     else s = s.replace(',', '.');
     if (s === '') return 0;
@@ -292,7 +292,7 @@
   const monthStart = () => isoLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const yearStart = () => `${new Date().getFullYear()}-01-01`;
   const accById = (id) => S.accounts.find((a) => a.id === id);
-  const accLabel = (a) => (a ? `${a.code} ${a.name}` : '—');
+  const accLabel = (a) => (a ? `${a.code} ${a.name}` : '-');
   const cur = () => (S.org ? S.org.currency : '');
 
   function genPassword() {
@@ -376,7 +376,7 @@
       err.restart = !!(data && data.restart);
       throw err;
     }
-    // Подписи сервера (режимы, планы счетов, примечания) — на язык интерфейса. Документы не трогаем:
+    // Подписи сервера (режимы, планы счетов, примечания) - на язык интерфейса. Документы не трогаем:
     // у каждого свой язык, и правка не должна переписать «шт.» на «pcs».
     if (DICT && data && !url.startsWith('/api/documents')) trData(data);
     return data;
@@ -429,13 +429,13 @@
     S.lastPing = Date.now();
     S.lastBeat = Date.now();
     // Пульс раз в 5 секунд. Большой разрыв между ударами значит, что компьютер спал
-    // (фоновые вкладки браузер будит не реже раза в минуту) — после сна блокируемся сразу.
+    // (фоновые вкладки браузер будит не реже раза в минуту) - после сна блокируемся сразу.
     S.timer = setInterval(() => {
       const now = Date.now();
       const gap = now - S.lastBeat;
       S.lastBeat = now;
       if (gap > 150_000 && S.user) {
-        lockNow(T('Компьютер уходил в спящий режим — приложение заблокировано.'));
+        lockNow(T('Компьютер уходил в спящий режим - приложение заблокировано.'));
         return;
       }
       tick();
@@ -467,10 +467,10 @@
       idleCtl = new AbortController();
       const det = new window.IdleDetector();
       det.addEventListener('change', () => {
-        if (det.screenState === 'locked' && S.user) lockNow(T('Экран компьютера был заблокирован — приложение тоже заблокировано.'));
+        if (det.screenState === 'locked' && S.user) lockNow(T('Экран компьютера был заблокирован - приложение тоже заблокировано.'));
       });
       await det.start({ threshold: 60_000, signal: idleCtl.signal });
-    } catch { /* нет разрешения или API — остаётся обычная автоблокировка */ }
+    } catch { /* нет разрешения или API - остаётся обычная автоблокировка */ }
   }
 
   function stopScreenLockWatch() {
@@ -543,8 +543,8 @@
   /**
    * «Окаменение» при ручной блокировке. Сессия на сервере завершается сразу. От кнопки расходится
    * волна камня (интерфейс под её краем сереет), через 0,75 с данные со страницы стёрты; затем по
-   * рубиновым жилам камня от точки нажатия бежит свет, жилы дважды вспыхивают — и проступает окно входа.
-   * Камень и слой жил — картинки public/img/stone*.webp. При «уменьшить движение» — мгновенная блокировка.
+   * рубиновым жилам камня от точки нажатия бежит свет, жилы дважды вспыхивают - и проступает окно входа.
+   * Камень и слой жил - картинки public/img/stone*.webp. При «уменьшить движение» - мгновенная блокировка.
    */
   async function petrifyLock(btn, msg) {
     const logout = S.csrf ? api('POST', '/api/logout').catch(() => {}) : Promise.resolve();
@@ -566,7 +566,7 @@
     veil.classList.add('run');
     await sleep(750);
 
-    // Камень сомкнулся — данных на странице больше нет. По жилам бежит свет.
+    // Камень сомкнулся - данных на странице больше нет. По жилам бежит свет.
     clearState();
     veil.classList.add('solid', 'lit');
     await sleep(2700);
@@ -578,7 +578,7 @@
     veil.remove();
   }
 
-  /** Картинки камня — заранее, чтобы анимация не ждала загрузки. */
+  /** Картинки камня - заранее, чтобы анимация не ждала загрузки. */
   function preloadStone() {
     for (const src of ['img/stone.webp', 'img/stone-veins.webp']) {
       const i = new Image();
@@ -618,7 +618,7 @@
     app.replaceChildren();
     toasts.replaceChildren();
     if (location.hash) history.replaceState(null, '', location.pathname);
-    document.title = T('Одем — закрытая бухгалтерия');
+    document.title = T('Одем - закрытая бухгалтерия');
   }
 
   // ======================= Экраны без входа =======================
@@ -658,7 +658,7 @@
     return h('img', { class: 'gem ruby-mark', src: 'img/ruby.webp', alt: '', width: size, height: size, decoding: 'async', draggable: 'false' });
   }
 
-  /** Нагрудник первосвященника: двенадцать камней в четыре ряда, первый — рубин («одем»), Исход 28:17. */
+  /** Нагрудник первосвященника: двенадцать камней в четыре ряда, первый - рубин («одем»), Исход 28:17. */
   function breastplate() {
     return h('div', { class: 'breastplate', 'aria-hidden': 'true' },
       Array.from({ length: 12 }, (_, i) => h('span', { class: 'stone' + (i === 0 ? ' ruby' : '') })));
@@ -819,7 +819,7 @@
       helloBtn = h('button', { class: 'btn primary block hello-btn', type: 'button', onclick: hello }, h('span', { class: 'hello-ico', 'aria-hidden': 'true' }), T('Войти через Windows Hello'));
     }
     const wrongHost = !methods.includes('passkey') && step.passkeyHost
-      ? h('div', { class: 'alert info' }, T('Ваш ключ Windows Hello привязан к адресу '), h('a', { href: localhostUrl() }, localhostUrl()), T(' — откройте приложение по нему.') + (hasTotp ? T(' Или введите код из приложения.') : ''))
+      ? h('div', { class: 'alert info' }, T('Ваш ключ Windows Hello привязан к адресу '), h('a', { href: localhostUrl() }, localhostUrl()), T(' - откройте приложение по нему.') + (hasTotp ? T(' Или введите код из приложения.') : ''))
       : null;
     if (!hasTotp) {
       fill(app, authCard(false, h('div', null,
@@ -857,7 +857,7 @@
       btn,
       h('div', { class: 'actions' },
         h('a', { href: '#', onclick: (e) => { e.preventDefault(); renderLogin(); } }, T('Отмена')),
-        h('span', { class: 'muted small' }, T('Нет доступа к телефону? Администратор может сбросить 2FA, а для себя — восстановление по ключу.'))
+        h('span', { class: 'muted small' }, T('Нет доступа к телефону? Администратор может сбросить 2FA, а для себя - восстановление по ключу.'))
       )
     );
     fill(app, authCard(false, form));
@@ -896,7 +896,7 @@
       try {
         qr = window.BuhQR.svg(r.uri, { px: 220 });
       } catch {
-        qr = h('div', { class: 'alert warn' }, T('Не удалось построить QR-код — введите ключ вручную.'));
+        qr = h('div', { class: 'alert warn' }, T('Не удалось построить QR-код - введите ключ вручную.'));
       }
       fill(container, h('form', {
         onsubmit: (e) => {
@@ -922,7 +922,7 @@
           h('div', null,
             h('ol', { class: 'steps' },
               h('li', null, T('Откройте приложение-аутентификатор и отсканируйте QR-код.')),
-              h('li', null, T('Если сканировать неудобно — добавьте ключ вручную (тип: по времени):'), h('div', { class: 'recovery-key small-key' }, r.secret.match(/.{1,4}/g).join(' ')), h('div', { class: 'muted small' }, TF("Аккаунт: {0}:{1}", r.issuer, r.account))),
+              h('li', null, T('Если сканировать неудобно - добавьте ключ вручную (тип: по времени):'), h('div', { class: 'recovery-key small-key' }, r.secret.match(/.{1,4}/g).join(' ')), h('div', { class: 'muted small' }, TF("Аккаунт: {0}:{1}", r.issuer, r.account))),
               h('li', null, T('Введите 6-значный код, который покажет приложение.'))
             ),
             err2,
@@ -957,7 +957,7 @@
         busy(btn, err, async () => {
           const proof = useParts.checked ? { shares: parts.value.split(/\n+/).map((s) => s.trim()).filter(Boolean) } : { recoveryKey: key.value };
           const r = await api('POST', '/api/recover', { ...proof, username: user.value, newPassword: p1.value });
-          showRecoveryResult(r, T('Доступ восстановлен. Старый ключ восстановления больше не действует — сохраните новый.'), () => renderLogin(T('Войдите с новым паролем.')));
+          showRecoveryResult(r, T('Доступ восстановлен. Старый ключ восстановления больше не действует - сохраните новый.'), () => renderLogin(T('Войдите с новым паролем.')));
         });
       },
     },
@@ -975,14 +975,14 @@
     fill(app, authCard(true, form));
   }
 
-  /** Части ключа восстановления: каждую — отдельному человеку или в отдельное место. */
+  /** Части ключа восстановления: каждую - отдельному человеку или в отдельное место. */
   function sharesBlock(r) {
     return h('div', { class: 'shares' },
       h('p', null, TF('Ключ разделён на {0} частей. Для восстановления нужны любые {1}; меньшее число частей не раскрывает о ключе ничего.', r.n, r.k)),
       r.shares.map((s, i) => h('div', { class: 'share' },
         h('div', { class: 'share-head' }, h('b', null, TF('Часть {0} из {1}', i + 1, r.n)),
           h('button', { class: 'btn small ghost', type: 'button', onclick: async () => {
-            try { await navigator.clipboard.writeText(s); toast(T('Часть скопирована')); } catch { toast(T('Не удалось скопировать — перепишите вручную'), 'error'); }
+            try { await navigator.clipboard.writeText(s); toast(T('Часть скопирована')); } catch { toast(T('Не удалось скопировать - перепишите вручную'), 'error'); }
           } }, T('Скопировать'))),
         h('div', { class: 'recovery-key small-key' }, s))));
   }
@@ -1011,13 +1011,13 @@
     const btn = h('button', { class: 'btn primary', type: 'button', disabled: true, onclick: onDone }, T('Продолжить'));
     ack.addEventListener('change', () => { btn.disabled = !ack.checked; });
     const copy = h('button', { class: 'btn', type: 'button', onclick: async () => {
-      try { await navigator.clipboard.writeText(keyText); toast(T('Скопировано. Не храните ключ в буфере обмена — вставьте его в надёжное место.')); } catch { toast(T('Не удалось скопировать — перепишите вручную'), 'error'); }
+      try { await navigator.clipboard.writeText(keyText); toast(T('Скопировано. Не храните ключ в буфере обмена - вставьте его в надёжное место.')); } catch { toast(T('Не удалось скопировать - перепишите вручную'), 'error'); }
     } }, T('Скопировать'));
     fill(app, authCard(true,
       h('h2', null, T('Ключ восстановления')),
       h('p', null, intro),
       h('div', { class: 'recovery-key' }, keyText),
-      h('div', { class: 'alert warn' }, T('Ключ показывается один раз. Без него и без паролей данные восстановить невозможно — даже разработчику. Храните его офлайн (на бумаге, в сейфе или менеджере паролей), отдельно от компьютера.')),
+      h('div', { class: 'alert warn' }, T('Ключ показывается один раз. Без него и без паролей данные восстановить невозможно - даже разработчику. Храните его офлайн (на бумаге, в сейфе или менеджере паролей), отдельно от компьютера.')),
       h('label', { class: 'check' }, ack, h('span', null, T('Я сохранил(а) ключ восстановления в надёжном месте'))),
       h('div', { class: 'actions' }, btn, copy)
     ));
@@ -1031,7 +1031,7 @@
     const tpl = h('select', null,
       h('option', { value: 'rsbu' }, T('План счетов РФ (РСБУ, упрощённый)')),
       h('option', { value: 'us' }, 'US small business chart of accounts'),
-      h('option', { value: 'empty' }, T('Пустой — создам счета сам(а)'))
+      h('option', { value: 'empty' }, T('Пустой - создам счета сам(а)'))
     );
     const cat = setupCatalog || {};
     if (cat.templates) fill(tpl, cat.templates.map((x) => h('option', { value: x.id }, x.title)));
@@ -1039,7 +1039,7 @@
     const country = h('select', null, (cat.countries || []).map((x) => h('option', { value: x.id }, x.title)));
     const entity = h('select');
     const tmode = h('select');
-    const fillModes = () => fill(tmode, h('option', { value: '' }, T('— выберу позже —')), (cat.taxModes || []).filter((m) => m.country === country.value && (!m.entities || m.entities.includes(entity.value))).map((m) => h('option', { value: m.id }, m.title)));
+    const fillModes = () => fill(tmode, h('option', { value: '' }, T('- выберу позже -')), (cat.taxModes || []).filter((m) => m.country === country.value && (!m.entities || m.entities.includes(entity.value))).map((m) => h('option', { value: m.id }, m.title)));
     const onCountry = () => {
       const c = (cat.countries || []).find((x) => x.id === country.value) || {};
       fill(entity, (c.entities || []).map((x) => h('option', { value: x.id }, x.title)));
@@ -1070,7 +1070,7 @@
             p1.value = p2.value = '';
             setupPrefill = null;
             const done = r.network && r.network.ready
-              ? T('Настройка завершена. Войдите под администратором и подключите 2FA — для входа по сети она обязательна. Доступ из сети включается на главной.')
+              ? T('Настройка завершена. Войдите под администратором и подключите 2FA - для входа по сети она обязательна. Доступ из сети включается на главной.')
               : T('Настройка завершена. Войдите под администратором.');
             showRecoveryKey(r.recoveryKey, T('Хранилище создано. Это ключ восстановления: он позволит сбросить пароль администратора, если тот будет забыт.'), () => renderLogin(done));
           } finally {
@@ -1091,7 +1091,7 @@
       h('div', { class: 'row' }, field(T('План счетов'), tpl), h('label', { class: 'field narrow' }, h('span', null, T('Валюта')), currency)),
       h('h3', null, T('Администратор')),
       h('div', { class: 'row' }, field(T('Логин'), user), field(T('Имя'), name)),
-      field(T('Пароль'), p1, T('не короче 12 символов; лучше — фраза из нескольких слов')),
+      field(T('Пароль'), p1, T('не короче 12 символов; лучше - фраза из нескольких слов')),
       field(T('Повторите пароль'), p2),
       h('div', { class: 'actions' }, btn)
     );
@@ -1162,7 +1162,7 @@
       const body = h('div', null,
         h('div', { class: 'alert error' }, TF("С прошлого входа было неудачных попыток войти под вашим именем: {0}.", n.failedSince)),
         h('p', null, prev),
-        h('p', { class: 'muted' }, T('Если это были не вы — смените пароль в «Мой профиль» и сообщите администратору. Подробности — в журнале аудита.')));
+        h('p', { class: 'muted' }, T('Если это были не вы - смените пароль в «Мой профиль» и сообщите администратору. Подробности - в журнале аудита.')));
       const ok = h('button', { class: 'btn primary', type: 'button', onclick: () => dlg.close() }, T('Понятно'));
       const dlg = dialog(T('Внимание: попытки входа'), body, ok);
     } else if (n.previous) {
@@ -1236,7 +1236,7 @@
 
   function renderForcedPassword() {
     const body = h('div');
-    fill(app, authCard(true, h('h2', null, T('Смена временного пароля')), h('p', { class: 'muted' }, T('Администратор выдал вам временный пароль. Задайте свой — его не будет знать никто, кроме вас.')), body));
+    fill(app, authCard(true, h('h2', null, T('Смена временного пароля')), h('p', { class: 'muted' }, T('Администратор выдал вам временный пароль. Задайте свой - его не будет знать никто, кроме вас.')), body));
     passwordForm(body, async () => {
       S.user.mustChangePassword = false;
       await afterGates();
@@ -1266,12 +1266,12 @@
   // ======================= Маршрутизация и каркас =======================
 
   const ROUTES = {
-    home: { title: T('Главная'), emblem: 'img/ruby.webp', sub: T('Деньги, доходы и расходы, ближайшие налоги — по выбранной компании.'), perm: 'read', group: T('Учёт'), render: viewHome },
+    home: { title: T('Главная'), emblem: 'img/ruby.webp', sub: T('Деньги, доходы и расходы, ближайшие налоги - по выбранной компании.'), perm: 'read', group: T('Учёт'), render: viewHome },
     journal: { title: T('Журнал проводок'), emblem: 'img/ledger.webp', sub: T('Все проводки по датам. Нажмите на строку, чтобы открыть документы и сторно.'), perm: 'read', group: T('Учёт'), render: viewJournal },
     'entry-new': { title: T('Новая проводка'), emblem: 'img/em/pen.webp', sub: T('Дебет и кредит должны сходиться. Шаблоны ускоряют типовые операции.'), perm: 'write', group: T('Учёт'), render: viewEntryNew },
     import: { title: T('Импорт выписки'), emblem: 'img/em/statement.webp', sub: T('Выписка из интернет-банка превращается в проводки за пару минут.'), perm: 'write', cap: 'import', group: T('Учёт'), render: viewImport },
-    tables: { title: T('Загрузка из Excel'), emblem: 'img/em/statement.webp', sub: T('Контрагенты, план счетов и начальные остатки из Excel или CSV — чтобы начать работу без ручного ввода.'), perm: 'write', cap: 'import', group: T('Учёт'), render: viewTables },
-    recurring: { title: T('Регулярные операции'), emblem: 'img/em/pen.webp', sub: T('Аренда, связь, зарплата: проводки по расписанию — автоматически или с напоминанием.'), perm: 'read', group: T('Учёт'), render: viewRecurring },
+    tables: { title: T('Загрузка из Excel'), emblem: 'img/em/statement.webp', sub: T('Контрагенты, план счетов и начальные остатки из Excel или CSV - чтобы начать работу без ручного ввода.'), perm: 'write', cap: 'import', group: T('Учёт'), render: viewTables },
+    recurring: { title: T('Регулярные операции'), emblem: 'img/em/pen.webp', sub: T('Аренда, связь, зарплата: проводки по расписанию - автоматически или с напоминанием.'), perm: 'read', group: T('Учёт'), render: viewRecurring },
     cashflow: { title: T('Движение денег'), emblem: 'img/em/chart.webp', sub: T('Откуда пришли и куда ушли деньги за период: по корреспондирующим счетам.'), perm: 'read', cap: 'reports', group: T('Отчёты'), render: viewCashFlow },
     payouts: { title: T('Выплаты сотрудникам'), emblem: 'img/em/chart.webp', sub: T('Сколько и кому выплачено по каналам: касса, банк, переводы, криптокошельки.'), perm: 'read', cap: 'reports', group: T('Отчёты'), render: viewPayouts },
     consolidated: { title: T('Сводный отчёт'), emblem: 'img/em/cards.webp', sub: T('Все ваши компании в одной валюте: деньги, доходы, расходы и долги.'), perm: 'read', cap: 'reports', group: T('Отчёты'), render: viewConsolidated },
@@ -1322,7 +1322,7 @@
     // Новый раздел открывается сверху; перерисовка того же раздела позицию не сбрасывает.
     if (S.lastRoute !== name) window.scrollTo(0, 0);
     S.lastRoute = name;
-    document.title = TF("{0} — Одем", r.title);
+    document.title = TF("{0} - Одем", r.title);
     // Отчёты и журнал печатаются (и сохраняются в PDF) средствами браузера, в светлом виде.
     const printable = r.cap === 'reports' || name === 'journal' || name === 'access' || name === 'audit';
     const head = h('div', { class: 'page-head' },
@@ -1334,7 +1334,7 @@
       printable ? h('div', { class: 'print-meta' }, (S.org ? S.org.name + ' · ' : '') + TF('сформировано {0}, {1}', ruDateTime(new Date().toISOString()), S.user.displayName)) : null
     );
     const body = h('div', { class: 'page-enter' });
-    // Разделы добавляют блоки условно (cond ? блок : null) — пустые значения не выводим как текст «null».
+    // Разделы добавляют блоки условно (cond ? блок : null) - пустые значения не выводим как текст «null».
     const nativeAppend = body.append.bind(body);
     body.append = (...items) => nativeAppend(...items.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false && x !== ''));
     // Скелетон виден, пока раздел загружает данные; исчезает при первом содержимом.
@@ -1387,10 +1387,10 @@
     }
     return h('nav', { class: 'sidebar', 'aria-label': T('Разделы') },
       [...groups].map(([g, links]) => h('div', { class: 'nav-group' }, h('div', null, g), links)),
-      h('div', { class: 'sigil', title: T('Нагрудник первосвященника из Книги Исход: двенадцать камней в четыре ряда. Первый камень — рубин, по-древнееврейски «одем». Отсюда название приложения.') },
+      h('div', { class: 'sigil', title: T('Нагрудник первосвященника из Книги Исход: двенадцать камней в четыре ряда. Первый камень - рубин, по-древнееврейски «одем». Отсюда название приложения.') },
         h('img', { class: 'hoshen', src: 'img/hoshen.webp', alt: '', width: 84, height: 97, decoding: 'async', draggable: 'false' }),
         h('div', { class: 'word' }, T('Одем')),
-        h('div', { class: 'note' }, T('рубин — первый из двенадцати камней')),
+        h('div', { class: 'note' }, T('рубин - первый из двенадцати камней')),
         S.license ? h('div', { class: 'lic-note' + (S.license.expired ? ' bad' : '') }, S.license.licensee ? T('Лицензия: ') + S.license.licensee + (S.license.expired ? T(' (истекла)') : '') : T('Демо-версия')) : null,
         h('a', { class: 'about-link', href: '#/about' }, T('О программе и поддержка'))
       )
@@ -1405,7 +1405,7 @@
   }
 
   function cpSelect(value) {
-    return h('select', { value: value || '' }, h('option', { value: '' }, '—'), S.counterparties.filter((c) => c.active).map((c) => h('option', { value: c.id }, c.name)));
+    return h('select', { value: value || '' }, h('option', { value: '' }, '-'), S.counterparties.filter((c) => c.active).map((c) => h('option', { value: c.id }, c.name)));
   }
 
   function table(head, rows, opts = {}) {
@@ -1456,7 +1456,7 @@
         h('td', { class: 'nowrap' }, ruDate(p.date)),
         h('td', null, p.kind === 'reverse' ? h('span', { class: 'badge' }, T('сторно')) : String(p.kind).startsWith('delete_') ? h('span', { class: 'badge danger' }, T('удаление')) : null, ' ', p.description,
           p.lines.length ? h('div', { class: 'muted small' }, p.lines.map((l) => (S.accounts.find((a) => a.id === l.accountId) || {}).code + (l.debit ? T(' Дт ') : T(' Кт ')) + money(l.debit || l.credit)).join(' · ')) : null),
-        h('td', { class: 'num' }, p.total ? money(p.total) : '—'),
+        h('td', { class: 'num' }, p.total ? money(p.total) : '-'),
         h('td', null, p.createdByName, h('div', { class: 'muted small' }, ruDateTime(p.createdAt))),
         h('td', { class: 'nowrap' }, can('write')
           ? (p.createdBy === S.user.id
@@ -1481,7 +1481,7 @@
     const info = h('span', { class: 'muted small' });
     const exportBtn = h('a', { class: 'btn', download: '' }, T('Экспорт CSV'));
     const export1c = {
-      entries: h('a', { class: 'btn', download: '', title: T('Проводки парами Дт — Кт для загрузки в 1С из табличного документа') }, T('Проводки для 1С')),
+      entries: h('a', { class: 'btn', download: '', title: T('Проводки парами Дт - Кт для загрузки в 1С из табличного документа') }, T('Проводки для 1С')),
       bank: h('a', { class: 'btn', download: '', title: T('Выписка по расчётному счёту в формате «1С: Клиент-банк» (для отбора по счёту выберите денежный счёт)') }, T('Выписка для 1С')),
     };
     let offset = 0;
@@ -1555,7 +1555,7 @@
     if (canReverse) {
       const d = h('input', { type: 'date', value: today() });
       const reason = h('input', { type: 'text', maxlength: 300, placeholder: T('Необязательно') });
-      revForm = h('div', { class: 'card', style: null }, h('h3', { style: null }, T('Сторнирование')), h('p', { class: 'muted small' }, T('Проводки неизменяемы. Чтобы исправить ошибку, создаётся обратная (сторнирующая) проводка — история сохраняется.')), h('div', { class: 'row' }, field(T('Дата сторно'), d), field(T('Причина'), reason)));
+      revForm = h('div', { class: 'card', style: null }, h('h3', { style: null }, T('Сторнирование')), h('p', { class: 'muted small' }, T('Проводки неизменяемы. Чтобы исправить ошибку, создаётся обратная (сторнирующая) проводка - история сохраняется.')), h('div', { class: 'row' }, field(T('Дата сторно'), d), field(T('Причина'), reason)));
       const btn = h('button', { class: 'btn danger', type: 'button', onclick: () => busy(btn, err, async () => {
         const r = await api('POST', `/api/entries/${encodeURIComponent(e.id)}/reverse`, { date: d.value, reason: reason.value });
         toast(r.pending ? r.message : TF("Создана сторнирующая проводка №{0}", r.number));
@@ -1658,7 +1658,7 @@
     const status = h('div', { class: 'muted small' });
     const input = h('input', { type: 'file', multiple: true, accept: DOC_ACCEPT, class: 'visually-hidden' });
     const drop = canEdit
-      ? h('label', { class: 'dropzone' }, input, clipIcon(), h('span', null, h('b', null, T('Прикрепить документы')), h('span', { class: 'muted small' }, T(' — перетащите файлы или нажмите. PDF, сканы и фото, Word, Excel; до 10 МБ'))))
+      ? h('label', { class: 'dropzone' }, input, clipIcon(), h('span', null, h('b', null, T('Прикрепить документы')), h('span', { class: 'muted small' }, T(' - перетащите файлы или нажмите. PDF, сканы и фото, Word, Excel; до 10 МБ'))))
       : null;
 
     async function refresh() {
@@ -1737,7 +1737,7 @@
     return a;
   }
 
-  /** Сумма строки = основная сумма × num / den, округление до копейки (BigInt — без переполнения). */
+  /** Сумма строки = основная сумма × num / den, округление до копейки (BigInt - без переполнения). */
   function scaleAmount(base, ratio) {
     const n = BigInt(base) * BigInt(ratio.num) * 2n + BigInt(ratio.den);
     return Number(n / (2n * BigInt(ratio.den)));
@@ -1755,7 +1755,7 @@
       });
       const diff = dt - ct;
       if (diff && Math.abs(diff) <= t.lines.length) {
-        // Строки с основной суммой (доля 1/1) не трогаем — копейку округления забирает производная строка.
+        // Строки с основной суммой (доля 1/1) не трогаем - копейку округления забирает производная строка.
         const over = diff > 0 ? 'debit' : 'credit';
         const pick = (side) => {
           let idx = -1;
@@ -1828,7 +1828,7 @@
       field(T('Название шаблона'), name),
       field(T('Содержание операции'), d),
       h('div', { class: 'tpl-lines card' }, tlines.map((l) => templateLineView(l))),
-      h('p', { class: 'muted small' }, TF("Суммы сохраняются как доли от основной суммы {0}. При использовании шаблона достаточно ввести новую основную сумму — остальные строки пересчитаются.", money(max))),
+      h('p', { class: 'muted small' }, TF("Суммы сохраняются как доли от основной суммы {0}. При использовании шаблона достаточно ввести новую основную сумму - остальные строки пересчитаются.", money(max))),
     ], [save]);
     name.focus();
   }
@@ -1881,7 +1881,7 @@
 
     function addLine(preset = {}) {
       const l = {
-        acc: accountSelect(preset.accountId, { onlyActive: true, placeholder: T('— выберите счёт —') }),
+        acc: accountSelect(preset.accountId, { onlyActive: true, placeholder: T('- выберите счёт -') }),
         dt: h('input', { type: 'text', inputmode: 'decimal', class: 'amount', placeholder: money(0), 'aria-label': T('Дебет') }),
         ct: h('input', { type: 'text', inputmode: 'decimal', class: 'amount', placeholder: money(0), 'aria-label': T('Кредит') }),
         cp: cpSelect(preset.counterpartyId),
@@ -1915,7 +1915,7 @@
         try {
           const r = await api('GET', '/api/rates/lookup' + qs({ currency: a.currency, date: date.value }));
           if (r && !l.fxRate.value) l.fxRate.value = r.rateText.replace('.', DEC);
-          l.fxNote.textContent = r ? TF("курс на {0}, {1}", ruDate(r.date), r.source) : T('курса нет — введите вручную');
+          l.fxNote.textContent = r ? TF("курс на {0}, {1}", ruDate(r.date), r.source) : T('курса нет - введите вручную');
         } catch { /* курс введут вручную */ }
         l.fxCalc();
       };
@@ -1969,14 +1969,14 @@
     const chips = h('div', { class: 'chips' });
 
     function renderTemplateControls() {
-      fill(tplSel, h('option', { value: '' }, T('— без шаблона —')), templates.map((t) => h('option', { value: t.id }, t.name)));
+      fill(tplSel, h('option', { value: '' }, T('- без шаблона -')), templates.map((t) => h('option', { value: t.id }, t.name)));
       tplSel.value = active ? active.id : '';
       fill(chips, templates.slice(0, 6).map((t) => h('button', { type: 'button', class: 'chip' + (active && active.id === t.id ? ' active' : ''), onclick: () => pickTemplate(t.id) }, t.name)));
       const needsBase = !!(active && active.lines.some((l) => l.ratio));
       baseField.hidden = !needsBase;
       tplHint.textContent = active
         ? needsBase
-          ? T('Введите основную сумму — суммы строк рассчитаются по шаблону. Их можно поправить вручную.')
+          ? T('Введите основную сумму - суммы строк рассчитаются по шаблону. Их можно поправить вручную.')
           : T('Счета подставлены, суммы введите вручную.')
         : '';
     }
@@ -2052,7 +2052,7 @@
         busy(btn, err, async () => {
           const r = await api('POST', '/api/entries', payload);
           if (r.pending) {
-            toast(TF("На подтверждение: {0} — {1}. В учёт проводка попадёт после подтверждения другим сотрудником.", money(r.approval.total), r.approval.description));
+            toast(TF("На подтверждение: {0} - {1}. В учёт проводка попадёт после подтверждения другим сотрудником.", money(r.approval.total), r.approval.description));
           } else {
             toast(TF("Проводка №{0} сохранена", r.number));
             engrave(btn.parentElement, r.number, desc.value);
@@ -2085,7 +2085,7 @@
       h('div', { class: 'card' },
         S.settings.closedUntil ? h('div', { class: 'alert info' }, TF("Период по {0} закрыт: проводки с датой не позже этой даты запрещены.", ruDate(S.settings.closedUntil))) : null,
         h('div', { class: 'row' }, h('label', { class: 'field narrow' }, h('span', null, T('Дата')), date), field(T('Содержание операции'), desc)),
-        h('div', { class: 'row', style: null }, field(T('Документы'), docsInput, T('счёт, акт, чек — прикрепятся после проведения')))
+        h('div', { class: 'row', style: null }, field(T('Документы'), docsInput, T('счёт, акт, чек - прикрепятся после проведения')))
       ),
       h('div', { class: 'card flush' },
         h('div', { class: 'table-wrap' },
@@ -2126,7 +2126,7 @@
     }) }, T('Добавить стандартные'));
     head.append(h('div', { class: 'head-actions' }, seedBtn, h('button', { class: 'btn primary', type: 'button', onclick: () => editTemplate(null) }, T('+ Новый шаблон'))));
     body.append(
-      h('p', { class: 'muted' }, T('Шаблон хранит счета и доли сумм типовой операции. В новой проводке выберите шаблон и введите основную сумму — остальные строки (НДС, НДФЛ, взносы) рассчитаются сами.')),
+      h('p', { class: 'muted' }, T('Шаблон хранит счета и доли сумм типовой операции. В новой проводке выберите шаблон и введите основную сумму - остальные строки (НДС, НДФЛ, взносы) рассчитаются сами.')),
       list
     );
 
@@ -2143,7 +2143,7 @@
         templates.map((t) => h('tr', null,
           h('td', { class: 'tpl-name' }, h('b', null, t.name), t.description ? h('div', { class: 'muted small' }, t.description) : null),
           h('td', null, h('div', { class: 'tpl-lines compact' }, t.lines.map((l) => templateLineView(l, true)))),
-          h('td', { class: 'num' }, t.uses ? `${t.uses} ${plural(t.uses, T('раз'), T('раза'), T('раз'))}` : '—'),
+          h('td', { class: 'num' }, t.uses ? `${t.uses} ${plural(t.uses, T('раз'), T('раза'), T('раз'))}` : '-'),
           h('td', { class: 'nowrap' },
             h('a', { class: 'btn small primary', href: '#/entry-new?template=' + encodeURIComponent(t.id) }, T('Применить')), ' ',
             h('button', { class: 'btn small ghost', type: 'button', onclick: () => editTemplate(t) }, T('Изменить')),
@@ -2175,7 +2175,7 @@
         const s = src || { side: rows.length % 2 ? 'credit' : 'debit', ratio: { num: 1, den: 1 } };
         const r = { ratio: s.ratio || null, dirty: false };
         const mode = ratioMode(r.ratio);
-        r.acc = accountSelect(s.accountId || '', { onlyActive: true, placeholder: T('— счёт —') });
+        r.acc = accountSelect(s.accountId || '', { onlyActive: true, placeholder: T('- счёт -') });
         r.side = h('select', { value: s.side }, h('option', { value: 'debit' }, T('Дебет')), h('option', { value: 'credit' }, T('Кредит')));
         r.mode = h('select', { value: mode.key }, RATIO_MODES.map((m) => h('option', { value: m.key }, m.label)));
         r.pct = h('input', { type: 'text', inputmode: 'decimal', class: 'amount pct', value: mode.pct || '', placeholder: '%', 'aria-label': T('Процент от основной суммы') });
@@ -2236,7 +2236,7 @@
           ))
         ),
         h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: () => addRow() }, T('+ Строка'))),
-        h('p', { class: 'muted small' }, T('Основная сумма — наибольшая сумма операции (например, сумма с НДС или начисленная зарплата). «НДС 20% в т.ч.» = основная × 20/120, «без НДС 20%» = основная × 100/120.')),
+        h('p', { class: 'muted small' }, T('Основная сумма - наибольшая сумма операции (например, сумма с НДС или начисленная зарплата). «НДС 20% в т.ч.» = основная × 20/120, «без НДС 20%» = основная × 100/120.')),
       ], [save]);
       dlg.classList.add('wide');
       name.focus();
@@ -2258,7 +2258,7 @@
     const kind = h('select', null, Object.entries(TABLE_KINDS).map(([k, v]) => h('option', { value: k }, v.label)));
     const file = h('input', { type: 'file', accept: '.xlsx,.csv,.txt' });
     const date = h('input', { type: 'date', value: yearStart() });
-    const dateField = field(T('Дата остатков'), date, T('обычно — начало года или день перехода в Одем'));
+    const dateField = field(T('Дата остатков'), date, T('обычно - начало года или день перехода в Одем'));
     const tplBtn = h('button', { class: 'btn', type: 'button', onclick: () => {
       const k = TABLE_KINDS[kind.value];
       const cell = (s) => (/[;"\n]/.test(s) ? '"' + String(s).replace(/"/g, '""') + '"' : s);
@@ -2291,7 +2291,7 @@
         renderPreview(r, f.name);
       });
     } },
-    h('p', { class: 'muted' }, T('Подойдёт файл Excel (.xlsx) или CSV из 1С, банка или другой программы. Колонки узнаются по заголовкам; если заголовков нет — порядок как в шаблоне. Сначала файл проверяется: вы увидите, что будет добавлено, а что пропущено и почему.')),
+    h('p', { class: 'muted' }, T('Подойдёт файл Excel (.xlsx) или CSV из 1С, банка или другой программы. Колонки узнаются по заголовкам; если заголовков нет - порядок как в шаблоне. Сначала файл проверяется: вы увидите, что будет добавлено, а что пропущено и почему.')),
     err,
     h('div', { class: 'row' }, field(T('Что загружаем'), kind), field(T('Файл'), file), dateField),
     h('div', { class: 'actions' }, checkBtn, tplBtn));
@@ -2318,10 +2318,10 @@
         h('div', { class: 'card' },
           h('h3', null, TF('{0}: {1}', k.label, fileName)),
           h('p', null, TF('Будет добавлено: {0}. Пропущено: {1}. С ошибками: {2}.', r.summary.ok, r.summary.skip, r.summary.error),
-            r.headerRow > 0 ? h('span', { class: 'muted' }, ' ' + TF('Заголовки — в строке {0}.', r.headerRow)) : h('span', { class: 'muted' }, ' ' + T('Заголовков нет — колонки взяты по порядку шаблона.'))),
+            r.headerRow > 0 ? h('span', { class: 'muted' }, ' ' + TF('Заголовки - в строке {0}.', r.headerRow)) : h('span', { class: 'muted' }, ' ' + T('Заголовков нет - колонки взяты по порядку шаблона.'))),
           r.kind === 'balances' ? h('div', { class: unbalanced ? 'alert error' : 'alert ok' },
             TF('Дебет: {0}. Кредит: {1}.', money(r.debit), money(r.credit)), ' ',
-            unbalanced ? TF('Разница {0} — остатки должны сходиться: проверьте файл.', money(Math.abs(r.difference))) : T('Остатки сходятся: будет создана одна проводка «Ввод начальных остатков».')) : null,
+            unbalanced ? TF('Разница {0} - остатки должны сходиться: проверьте файл.', money(Math.abs(r.difference))) : T('Остатки сходятся: будет создана одна проводка «Ввод начальных остатков».')) : null,
           h('div', { class: 'actions' }, commit)),
         h('div', { class: 'card flush' }, table([T('Строка'), ...k.cols.map((c, i) => k.headers[i]), T('Результат')],
           r.items.map((it) => h('tr', { class: it.status === 'error' ? 'row-error' : null },
@@ -2344,7 +2344,7 @@
   const REASONS = {
     memory: ['accent', T('запомнено'), T('Этот счёт вы выбирали для этого контрагента раньше')],
     rule: ['', T('по назначению'), T('Подобран по тексту назначения платежа')],
-    default: ['warn', T('по умолчанию'), T('Подходящего правила нет — проверьте счёт')],
+    default: ['warn', T('по умолчанию'), T('Подходящего правила нет - проверьте счёт')],
   };
 
   async function viewImport(body) {
@@ -2377,7 +2377,7 @@
           busy(readBtn, err, async () => {
             const f = file.files && file.files[0];
             if (!f) throw new Error(T('Выберите файл выписки'));
-            if (f.size > 5 * 1024 * 1024) throw new Error(T('Файл больше 5 МБ — выгрузите выписку за более короткий период'));
+            if (f.size > 5 * 1024 * 1024) throw new Error(T('Файл больше 5 МБ - выгрузите выписку за более короткий период'));
             state.b64 = await fileToBase64(f);
             state.fileName = f.name;
             state.mapping = null;
@@ -2386,7 +2386,7 @@
           });
         },
       },
-        h('p', { class: 'muted', style: null }, T('Выгрузите выписку из интернет-банка и загрузите её сюда. Поддерживаются: 1С «Клиент-банк» (файл kl_to_1c.txt — есть почти у всех российских банков), CSV любого банка, OFX/QFX. Файл обрабатывается только на этом компьютере.')),
+        h('p', { class: 'muted', style: null }, T('Выгрузите выписку из интернет-банка и загрузите её сюда. Поддерживаются: 1С «Клиент-банк» (файл kl_to_1c.txt - есть почти у всех российских банков), CSV любого банка, OFX/QFX. Файл обрабатывается только на этом компьютере.')),
         err,
         h('div', { class: 'row' },
           field(T('Деньги на счёте учёта'), bankSel, T('обычно 51 «Расчётные счета»')),
@@ -2426,16 +2426,16 @@
         const labels = { date: T('Дата'), amount: T('Сумма (со знаком)'), debit: T('Списание'), credit: T('Поступление'), description: T('Назначение'), counterparty: T('Контрагент'), inn: T('ИНН') };
         const sels = {};
         for (const [f, label] of Object.entries(labels)) {
-          sels[f] = h('select', { value: r.csv.mapping[f] !== undefined ? String(r.csv.mapping[f]) : '' }, h('option', { value: '' }, '—'), r.csv.headers.map((hd, i) => h('option', { value: String(i) }, hd)));
+          sels[f] = h('select', { value: r.csv.mapping[f] !== undefined ? String(r.csv.mapping[f]) : '' }, h('option', { value: '' }, '-'), r.csv.headers.map((hd, i) => h('option', { value: String(i) }, hd)));
         }
         const apply = h('button', { class: 'btn', type: 'button', onclick: () => busy(apply, null, async () => {
           state.mapping = Object.fromEntries(Object.entries(sels).map(([f, s]) => [f, s.value === '' ? null : Number(s.value)]));
           await parse();
         }) }, T('Применить колонки'));
         mappingCard = h('details', { class: 'card mapping', open: r.needsMapping ? true : null },
-          h('summary', null, r.needsMapping ? T('Не удалось распознать колонки — укажите их') : TF("Колонки CSV распознаны автоматически (разделитель «{0}»)", r.csv.delimiter)),
+          h('summary', null, r.needsMapping ? T('Не удалось распознать колонки - укажите их') : TF("Колонки CSV распознаны автоматически (разделитель «{0}»)", r.csv.delimiter)),
           h('div', { class: 'mapping-grid' }, Object.entries(labels).map(([f, label]) => field(label, sels[f]))),
-          h('p', { class: 'muted small' }, T('Укажите либо одну колонку «Сумма» со знаком (минус — списание), либо две колонки «Списание» и «Поступление».')),
+          h('p', { class: 'muted small' }, T('Укажите либо одну колонку «Сумма» со знаком (минус - списание), либо две колонки «Списание» и «Поступление».')),
           h('div', { class: 'actions' }, apply)
         );
         if (r.needsMapping) {
@@ -2452,7 +2452,7 @@
           state.bankAccountNumber = sel.value;
           parse().catch((e) => toast(e.message, 'error'));
         });
-        acctPicker = h('div', { class: 'card' }, field(T('В файле несколько расчётных счетов — какой загружаем?'), sel));
+        acctPicker = h('div', { class: 'card' }, field(T('В файле несколько расчётных счетов - какой загружаем?'), sel));
       }
 
       // --- сверка остатков ---
@@ -2462,18 +2462,18 @@
         const diff = rec.statementOpening - rec.ledgerOpening;
         notes.push(diff === 0
           ? h('div', { class: 'alert ok' }, TF("Остаток на {0} по выписке совпадает с учётом: {1} {2}.", ruDate(rec.from), money(rec.ledgerOpening), cur()))
-          : h('div', { class: 'alert warn' }, TF("Остаток на {0}: по выписке {1}, в учёте {2} — разница {3}. Возможно, загружены не все предыдущие выписки или есть ручные проводки по счёту.", ruDate(rec.from), money(rec.statementOpening), money(rec.ledgerOpening), money(diff))));
+          : h('div', { class: 'alert warn' }, TF("Остаток на {0}: по выписке {1}, в учёте {2} - разница {3}. Возможно, загружены не все предыдущие выписки или есть ручные проводки по счёту.", ruDate(rec.from), money(rec.statementOpening), money(rec.ledgerOpening), money(diff))));
       }
       if (rec.statementClosing !== null && rec.ledgerOpening !== null) {
         const after = rec.ledgerOpening + rec.incoming - rec.outgoing;
-        if (after !== rec.statementClosing) notes.push(h('div', { class: 'alert warn' }, TF("После проведения всех операций остаток в учёте будет {0}, а по выписке на конец периода — {1}.", money(after), money(rec.statementClosing))));
+        if (after !== rec.statementClosing) notes.push(h('div', { class: 'alert warn' }, TF("После проведения всех операций остаток в учёте будет {0}, а по выписке на конец периода - {1}.", money(after), money(rec.statementClosing))));
       }
       const dups = rows.filter((x) => x.duplicate).length;
-      if (dups) notes.push(h('div', { class: 'alert info' }, TF("{0} {1} раньше — они отмечены и не будут проведены повторно.", dups, plural(dups, T('операция уже была загружена'), T('операции уже были загружены'), T('операций уже были загружены')))));
+      if (dups) notes.push(h('div', { class: 'alert info' }, TF("{0} {1} раньше - они отмечены и не будут проведены повторно.", dups, plural(dups, T('операция уже была загружена'), T('операции уже были загружены'), T('операций уже были загружены')))));
       if (r.skipped) notes.push(h('div', { class: 'alert info' }, TF("Пропущено строк без даты или суммы: {0} (обычно это итоги или служебные строки).", r.skipped)));
 
       // --- массовое назначение счёта ---
-      const bulkAcc = accountSelect('', { onlyActive: true, placeholder: T('— счёт —') });
+      const bulkAcc = accountSelect('', { onlyActive: true, placeholder: T('- счёт -') });
       const bulk = h('div', { class: 'bulk' },
         h('button', { class: 'btn small ghost', type: 'button', onclick: () => setAll(true) }, T('Отметить все')),
         h('button', { class: 'btn small ghost', type: 'button', onclick: () => setAll(false) }, T('Снять все')),
@@ -2503,13 +2503,13 @@
       const trs = rows.map((x) => {
         const chk = h('input', { type: 'checkbox', 'aria-label': T('Провести'), disabled: x.closed || null });
         chk.checked = x.include;
-        const acc = accountSelect(x.accountId || '', { onlyActive: true, placeholder: T('— выберите счёт —') });
+        const acc = accountSelect(x.accountId || '', { onlyActive: true, placeholder: T('- выберите счёт -') });
         const badge = h('span');
         if (x.reason && REASONS[x.reason]) {
           const [cls, text, title] = REASONS[x.reason];
           badge.append(h('span', { class: 'badge ' + cls, title }, text));
         }
-        const cpOpts = [h('option', { value: '' }, T('— без контрагента —'))];
+        const cpOpts = [h('option', { value: '' }, T('- без контрагента -'))];
         if (x.counterpartyId) cpOpts.push(h('option', { value: x.counterpartyId }, cpName(x.counterpartyId) || T('найден')));
         else if (x.name || x.inn) cpOpts.push(h('option', { value: 'new' }, TF("+ новый: {0}", (x.name || x.inn).slice(0, 40))));
         if (S.counterparties.length <= 300) {
@@ -2521,8 +2521,8 @@
           h('td', null, chk),
           h('td', { class: 'nowrap' }, ruDate(x.date), x.duplicate ? h('div', null, h('span', { class: 'badge' }, T('уже загружена'))) : null, x.closed ? h('div', null, h('span', { class: 'badge danger' }, T('закрытый период'))) : null),
           h('td', { class: 'num ' + (x.direction === 'in' ? 'amount-in' : 'amount-out') }, (x.direction === 'in' ? '+' : '−') + NBSP + money(x.amount)),
-          h('td', null, h('div', null, x.name || h('span', { class: 'muted' }, '—')), x.inn ? h('div', { class: 'muted small' }, T('ИНН ') + x.inn) : null, cp),
-          h('td', null, h('div', { class: 'purpose', title: x.purpose }, x.purpose || '—'), x.docNumber ? h('div', { class: 'muted small' }, NO + ' ' + x.docNumber) : null),
+          h('td', null, h('div', null, x.name || h('span', { class: 'muted' }, '-')), x.inn ? h('div', { class: 'muted small' }, T('ИНН ') + x.inn) : null, cp),
+          h('td', null, h('div', { class: 'purpose', title: x.purpose }, x.purpose || '-'), x.docNumber ? h('div', { class: 'muted small' }, NO + ' ' + x.docNumber) : null),
           h('td', null, acc, badge)
         );
         chk.addEventListener('change', () => {
@@ -2555,10 +2555,10 @@
         file.value = '';
         fill(preview, h('div', { class: 'card import-done' },
           h('h2', null, TF("Проведено {0} {1}", res.created, plural(res.created, T('операция'), T('операции'), T('операций')))),
-          h('p', null, TF("Проводки №{0}–{1}. Поступления {2}, списания {3} {4}.", res.firstNumber, res.lastNumber, money(res.incoming), money(res.outgoing), cur()) +
+          h('p', null, TF("Проводки №{0}-{1}. Поступления {2}, списания {3} {4}.", res.firstNumber, res.lastNumber, money(res.incoming), money(res.outgoing), cur()) +
             (res.counterpartiesCreated ? TF(" Создано контрагентов: {0}.", res.counterpartiesCreated) : '') +
             (res.skipped ? TF(" Пропущено: {0}.", res.skipped) : '')),
-          h('p', { class: 'muted small' }, T('Выбранные счета запомнены — в следующий раз для этих контрагентов они подставятся сами.')),
+          h('p', { class: 'muted small' }, T('Выбранные счета запомнены - в следующий раз для этих контрагентов они подставятся сами.')),
           h('div', { class: 'actions' }, h('a', { class: 'btn primary', href: '#/journal' + qs({ from: rec.from || '', to: rec.to || '' }) }, T('Открыть в журнале')))
         ));
         toast(TF("Выписка проведена: {0} {1}", res.created, plural(res.created, T('операция'), T('операции'), T('операций'))));
@@ -2575,7 +2575,7 @@
         ),
         notes,
         h('div', { class: 'card flush' },
-          h('div', { class: 'card-toolbar' }, h('div', null, h('b', null, r.fileName), h('div', { class: 'muted small' }, `${r.formatTitle}${rec.from ? TF(", период {0} – {1}", ruDate(rec.from), ruDate(rec.to)) : ''}`)), bulk),
+          h('div', { class: 'card-toolbar' }, h('div', null, h('b', null, r.fileName), h('div', { class: 'muted small' }, `${r.formatTitle}${rec.from ? TF(", период {0} - {1}", ruDate(rec.from), ruDate(rec.to)) : ''}`)), bulk),
           table(['', T('Дата'), { t: TF("Сумма, {0}", cur()), cls: 'num' }, T('Контрагент'), T('Назначение платежа'), T('Корр. счёт')], trs, { empty: T('В выписке нет операций') })
         ),
         perr,
@@ -2764,7 +2764,7 @@
       const group = h('thead', null, h('tr', { class: 'group' }, h('th', { colspan: 2 }), h('th', { colspan: 2 }, T('Сальдо на начало')), h('th', { colspan: 2 }, T('Обороты за период')), h('th', { colspan: 2 }, T('Сальдо на конец'))));
       const t = r.totals;
       fill(out, 
-        r.balanced ? null : h('div', { class: 'alert error' }, T('Внимание: итоги не сходятся — проверьте целостность данных.')),
+        r.balanced ? null : h('div', { class: 'alert error' }, T('Внимание: итоги не сходятся - проверьте целостность данных.')),
         h('div', { class: 'card flush' }, table(
           [T('Счёт'), T('Наименование'), { t: T('Дебет'), cls: 'num' }, { t: T('Кредит'), cls: 'num' }, { t: T('Дебет'), cls: 'num' }, { t: T('Кредит'), cls: 'num' }, { t: T('Дебет'), cls: 'num' }, { t: T('Кредит'), cls: 'num' }],
           r.rows.map((x) => h('tr', { class: 'clickable', onclick: () => go('card', { account: x.accountId, from: r.from || '', to: r.to || '' }) },
@@ -2786,7 +2786,7 @@
 
   async function viewCard(body, params) {
     const out = h('div');
-    const acc = accountSelect(params.get('account'), { allowEmpty: true, placeholder: T('— выберите счёт —') });
+    const acc = accountSelect(params.get('account'), { allowEmpty: true, placeholder: T('- выберите счёт -') });
     const { form } = periodForm(params, (f, t) => {
       history.replaceState(null, '', '#/card' + qs({ account: acc.value, from: f, to: t }));
       run(acc.value, f, t);
@@ -2815,7 +2815,7 @@
     run(acc.value, params.get('from') || monthStart(), params.get('to') || today());
   }
 
-  /** Итоговая плитка. Числа «досчитываются» при формировании отчёта — видно, что итог пересчитан. */
+  /** Итоговая плитка. Числа «досчитываются» при формировании отчёта - видно, что итог пересчитан. */
   function kpi(label, value, fmt = money) {
     const out = h('div', { class: 'value' }, typeof value === 'number' ? fmt(value) : value);
     if (typeof value === 'number' && value !== 0 && !reducedMotion()) {
@@ -2838,7 +2838,7 @@
     return h('div', { class: 'empty-mini' }, h('img', { src: img, alt: '', width: 84, height: 84 }), h('span', null, text));
   }
 
-  // Волна от точки нажатия на кнопках — отклик на действие, не фоновая анимация.
+  // Волна от точки нажатия на кнопках - отклик на действие, не фоновая анимация.
   document.addEventListener('pointerdown', (ev) => {
     const btn = ev.target instanceof Element ? ev.target.closest('.btn, .chip') : null;
     if (!btn || btn.disabled || reducedMotion()) return;
@@ -2879,11 +2879,11 @@
       const t = r.totals;
       fill(out, 
         h('div', { class: 'kpis' }, kpi(T('Активы'), t.assets), kpi(T('Обязательства'), t.liabilities), kpi(T('Капитал'), t.equity), kpi(T('Финансовый результат (не закрыт)'), t.profit)),
-        r.balanced ? h('div', { class: 'alert ok' }, TF("Баланс сходится: Активы = Обязательства + Капитал + Результат = {0} {1}", money(t.assets), cur())) : h('div', { class: 'alert error' }, T('Баланс не сходится — проверьте данные')),
+        r.balanced ? h('div', { class: 'alert ok' }, TF("Баланс сходится: Активы = Обязательства + Капитал + Результат = {0} {1}", money(t.assets), cur())) : h('div', { class: 'alert error' }, T('Баланс не сходится - проверьте данные')),
         h('h3', null, T('Активы')), amountTable(T('Наименование'), r.groups.asset, t.assets),
         h('h3', null, T('Обязательства')), amountTable(T('Наименование'), r.groups.liability, t.liabilities),
         h('h3', null, T('Капитал')), amountTable(T('Наименование'), r.groups.equity, t.equity),
-        h('p', { class: 'muted small' }, T('Упрощённый управленческий баланс: суммы — сальдо счетов по их типу. Регулирующие счета (например, амортизация) уменьшают итог своей группы.'))
+        h('p', { class: 'muted small' }, T('Упрощённый управленческий баланс: суммы - сальдо счетов по их типу. Регулирующие счета (например, амортизация) уменьшают итог своей группы.'))
       );
     }
     run();
@@ -2944,7 +2944,7 @@
     function accessEditor(access, roleSel) {
       const mode = h('select', { value: access ? 'some' : 'all' }, h('option', { value: 'all' }, T('Ко всем компаниям (роль выше)')), h('option', { value: 'some' }, T('К выбранным компаниям')));
       const rows = S.companies.map((c) => {
-        const r = h('select', { value: (access && access[c.id]) || '' }, h('option', { value: '' }, T('— нет доступа —')), h('option', { value: 'accountant' }, T('Бухгалтер')), h('option', { value: 'auditor' }, T('Аудитор')), h('option', { value: 'viewer' }, T('Наблюдатель')));
+        const r = h('select', { value: (access && access[c.id]) || '' }, h('option', { value: '' }, T('- нет доступа -')), h('option', { value: 'accountant' }, T('Бухгалтер')), h('option', { value: 'auditor' }, T('Аудитор')), h('option', { value: 'viewer' }, T('Наблюдатель')));
         return { id: c.id, el: h('label', { class: 'access-row' }, h('span', null, c.name), r), r };
       });
       const list = h('div', { class: 'access-list' }, rows.map((x) => x.el));
@@ -2976,7 +2976,7 @@
             h('td', { class: 'mono' }, u.username, me ? h('span', { class: 'muted' }, T(' (вы)')) : null),
             h('td', null, u.displayName),
             h('td', null, S.roles[u.role]),
-            h('td', { class: 'small' }, u.role === 'admin' || !u.access ? h('span', { class: 'muted' }, T('все')) : Object.entries(u.access).map(([id, r]) => h('div', null, companyName(id), ' — ', (S.roles[r] || r).toLowerCase()))),
+            h('td', { class: 'small' }, u.role === 'admin' || !u.access ? h('span', { class: 'muted' }, T('все')) : Object.entries(u.access).map(([id, r]) => h('div', null, companyName(id), ' - ', (S.roles[r] || r).toLowerCase()))),
             h('td', null,
               u.active ? h('span', { class: 'badge ok' }, T('активен')) : h('span', { class: 'badge danger' }, T('заблокирован')), ' ',
               u.active && !u.hasPassword ? h('span', { class: 'badge warn' }, T('нет пароля')) : null,
@@ -3056,7 +3056,7 @@
         e.preventDefault();
         busy(btn, err, async () => {
           const r = await api('POST', '/api/users', { username: f.username.value, displayName: f.displayName.value, role: f.role.value, password: f.password.value, access: fAcc.value() });
-          toast(r && r.pending ? r.message : T("Пользователь создан. Передайте временный пароль лично — при первом входе его потребуется сменить."));
+          toast(r && r.pending ? r.message : T("Пользователь создан. Передайте временный пароль лично - при первом входе его потребуется сменить."));
           f.username.value = f.displayName.value = '';
           f.password.value = genPassword();
           render();
@@ -3067,7 +3067,7 @@
         fAcc.el,
         h('div', { class: 'row' }, field(T('Временный пароль'), f.password), h('button', { class: 'btn', type: 'button', onclick: () => { f.password.value = genPassword(); } }, T('Сгенерировать')), btn),
         h('p', { class: 'muted small' },
-          T('Роли: Администратор — всё, включая пользователей и настройки; Бухгалтер — проводки, счета, контрагенты; Аудитор — просмотр и журнал аудита; Наблюдатель — только просмотр учёта и отчётов.'))
+          T('Роли: Администратор - всё, включая пользователей и настройки; Бухгалтер - проводки, счета, контрагенты; Аудитор - просмотр и журнал аудита; Наблюдатель - только просмотр учёта и отчётов.'))
       ),
       list
     );
@@ -3183,7 +3183,7 @@
     const btn = h('button', { class: 'btn primary', type: 'button', onclick: (e) => applyNetworkNow(e.currentTarget) }, T('Включить доступ из сети'));
     return h('div', { class: 'card' },
       h('h2', null, T('Сервер для офиса готов')),
-      h('p', null, T('Сертификаты созданы, вход по сети — только из вашей локальной сети, по паролю и коду 2FA. Осталось два шага:')),
+      h('p', null, T('Сертификаты созданы, вход по сети - только из вашей локальной сети, по паролю и коду 2FA. Осталось два шага:')),
       h('ol', { class: 'steps' },
         h('li', null, T('Скачайте файл «Odem-connect.cmd» и запустите его на этом компьютере и на компьютерах сотрудников (флешкой или через общую папку). Он добавит доверие к серверу и ярлык «Одем» на рабочий стол.')),
         h('li', null, T('Нажмите «Включить доступ из сети». Приложение перейдёт на защищённый адрес HTTPS; войдите снова.'))),
@@ -3272,7 +3272,7 @@
       oktmo: inp('', { maxlength: 11, inputmode: 'numeric', placeholder: '45000000' }),
       phone: inp('', { maxlength: 20 }),
       correction: inp('0', { maxlength: 3, inputmode: 'numeric' }),
-      period: h('select', null, [['34', T('Календарный год')], ['50', T('Последний период при реорганизации, ликвидации или закрытии ИП')], ['95', T('Последний период при переходе на другой режим')], ['96', T('Последний период при прекращении деятельности на УСН')]].map(([v, l]) => h('option', { value: v }, v + ' — ' + l))),
+      period: h('select', null, [['34', T('Календарный год')], ['50', T('Последний период при реорганизации, ликвидации или закрытии ИП')], ['95', T('Последний период при переходе на другой режим')], ['96', T('Последний период при прекращении деятельности на УСН')]].map(([v, l]) => h('option', { value: v }, v + ' - ' + l))),
       signer: h('select', null, h('option', { value: '1' }, d.ip ? T('Сам ИП') : T('Руководитель')), h('option', { value: '2' }, T('Представитель'))),
       lastName: inp(''), firstName: inp(''), middleName: inp(''),
       repDoc: inp('', { maxlength: 120 }),
@@ -3295,15 +3295,15 @@
       toast(TF('Файл {0} сохранён. Проверьте его в программе ФНС перед отправкой.', name));
     }) }, T('Сформировать XML'));
     const dlg = dialog(TF('Декларация по УСН за {0} год', year), [
-      h('p', { class: 'muted' }, T('Формат 5.09 (приказ ФНС от 26.11.2025 № ЕД-7-3/1017@). Доходы, расходы и налог берутся из расчёта на этой странице; ниже — то, чего в учёте нет. Перед отправкой проверьте файл в бесплатной программе ФНС «Налогоплательщик ЮЛ» или у оператора ЭДО.')),
+      h('p', { class: 'muted' }, T('Формат 5.09 (приказ ФНС от 26.11.2025 № ЕД-7-3/1017@). Доходы, расходы и налог берутся из расчёта на этой странице; ниже - то, чего в учёте нет. Перед отправкой проверьте файл в бесплатной программе ФНС «Налогоплательщик ЮЛ» или у оператора ЭДО.')),
       err,
       h('div', { class: 'row' }, field(T('Код налогового органа'), f.taxOffice), field(T('ОКТМО'), f.oktmo), field(T('Телефон'), f.phone)),
-      h('div', { class: 'row' }, field(T('Номер корректировки'), f.correction, T('0 — первичная')), field(T('Период'), f.period)),
+      h('div', { class: 'row' }, field(T('Номер корректировки'), f.correction, T('0 - первичная')), field(T('Период'), f.period)),
       d.ip ? [h('h3', null, T('Индивидуальный предприниматель')), h('div', { class: 'row' }, field(T('Фамилия'), f.tpLastName), field(T('Имя'), f.tpFirstName), field(T('Отчество'), f.tpMiddleName))] : null,
       field(T('Кто подписывает'), f.signer),
       signerBox,
-      h('label', { class: 'check' }, f.employer, h('span', null, T('Есть выплаты физлицам (работники) — уменьшение налога на взносы не больше 50%'))),
-      d.ip ? [h('h3', null, T('Взносы ИП за себя (строки 150–162 / 290–320)')),
+      h('label', { class: 'check' }, f.employer, h('span', null, T('Есть выплаты физлицам (работники) - уменьшение налога на взносы не больше 50%'))),
+      d.ip ? [h('h3', null, T('Взносы ИП за себя (строки 150-162 / 290-320)')),
         h('div', { class: 'row' }, field(T('Фиксированные взносы за год'), f.fixed), field(T('1% с дохода свыше 300 000 ₽'), f.onePct)),
         h('div', { class: 'row' }, field(T('Из них 1% уплачено в этом году за этот год'), f.paidCur), field(T('1% за прошлый год, уплаченный в этом'), f.paidPrev))] : null,
     ], [save]);
@@ -3348,7 +3348,7 @@
             h('td', { class: 'num' }, p2.deduction ? money(p2.deduction) : ''),
             h('td', { class: 'num' }, money(p2.tax)),
             h('td', { class: 'num' }, h('b', null, money(p2.due))),
-            h('td', { class: 'nowrap' }, p2.deadline ? ruDate(p2.deadline) : '—'))))),
+            h('td', { class: 'nowrap' }, p2.deadline ? ruDate(p2.deadline) : '-'))))),
         r.vat ? [h('h3', null, T('НДС по кварталам')), h('div', { class: 'card flush' }, table([T('Квартал'), { t: T('Начислен с реализации'), cls: 'num' }, { t: T('К вычету'), cls: 'num' }, { t: T('К уплате'), cls: 'num' }],
           r.vat.map((v) => h('tr', null, h('td', null, v.label), h('td', { class: 'num' }, money(v.output)), h('td', { class: 'num' }, money(v.input)), h('td', { class: 'num' }, h('b', null, money(v.payable)))))))] : null,
         h('div', { class: 'card notes' }, h('h3', null, T('Как считается')), h('ul', null, r.notes.map((n) => h('li', null, n))),
@@ -3452,8 +3452,8 @@
     const cat = S.catalog || {};
     head.append(h('div', { class: 'head-actions' }, h('button', { class: 'btn primary', type: 'button', onclick: () => editCompany(null) }, T('+ Добавить компанию'))));
     body.append(list);
-    const countryName = (code) => ((cat.countries || []).find((c) => c.id === code) || {}).title || '—';
-    const modeName = (id) => ((cat.taxModes || []).find((m) => m.id === id) || {}).title || '—';
+    const countryName = (code) => ((cat.countries || []).find((c) => c.id === code) || {}).title || '-';
+    const modeName = (id) => ((cat.taxModes || []).find((m) => m.id === id) || {}).title || '-';
 
     async function load() {
       const items = await api('GET', '/api/companies');
@@ -3475,7 +3475,7 @@
       const err = errorBox();
       const name = h('input', { type: 'text', maxlength: 200, value: c ? c.name : '' });
       const taxId = h('input', { type: 'text', maxlength: 20, value: c ? c.taxId || '' : '', class: 'mono' });
-      // У компаний из старых версий страны нет — предлагаем её по валюте учёта.
+      // У компаний из старых версий страны нет - предлагаем её по валюте учёта.
       const guessCountry = (cur) => ({ RUB: 'RU', USD: 'US', KZT: 'KZ', BYN: 'BY', EUR: 'EU' })[cur] || 'EU';
       const country = h('select', { value: c ? c.country || guessCountry(c.currency) : 'RU' }, (cat.countries || []).map((x) => h('option', { value: x.id }, x.title)));
       const entity = h('select');
@@ -3507,7 +3507,7 @@
         }
       };
       const fillModes = () => {
-        fill(mode, h('option', { value: '' }, T('— не выбран —')), (cat.taxModes || []).filter((m) => m.country === country.value && (!m.entities || m.entities.includes(entity.value))).map((m) => h('option', { value: m.id }, m.title)));
+        fill(mode, h('option', { value: '' }, T('- не выбран -')), (cat.taxModes || []).filter((m) => m.country === country.value && (!m.entities || m.entities.includes(entity.value))).map((m) => h('option', { value: m.id }, m.title)));
         if (c && c.taxMode) mode.value = c.taxMode;
         if (!mode.value) mode.selectedIndex = 0;
       };
@@ -3664,7 +3664,7 @@
     }
     const list = await api('GET', '/api/documents');
     if (!list.length) {
-      body.append(h('div', { class: 'card empty' }, h('p', null, T('Документов пока нет. Создайте счёт на оплату или акт — печатная форма откроется в новой вкладке, её можно распечатать или сохранить в PDF.'))));
+      body.append(h('div', { class: 'card empty' }, h('p', null, T('Документов пока нет. Создайте счёт на оплату или акт - печатная форма откроется в новой вкладке, её можно распечатать или сохранить в PDF.'))));
       return;
     }
     body.append(h('div', { class: 'card flush' }, table([T('Документ'), T('Контрагент'), { t: T('Сумма'), cls: 'num' }, T('Статус'), ''], list.map((d) => h('tr', null,
@@ -3789,7 +3789,7 @@
     const desc = h('input', { type: 'text', maxlength: 500, value: r.description || '' });
     const freq = h('select', { value: r.freq || 'monthly' }, Object.entries(FREQ_TEXT).map(([k, v]) => h('option', { value: k }, v)));
     const day = h('select', { value: String(r.day || 5) }, [...Array(28)].map((_, i) => h('option', { value: String(i + 1) }, String(i + 1))), h('option', { value: '31' }, T('последний день месяца')));
-    const mode = h('select', { value: r.mode || 'remind' }, h('option', { value: 'remind' }, T('Напоминать — проводить вручную')), h('option', { value: 'auto' }, T('Проводить автоматически')));
+    const mode = h('select', { value: r.mode || 'remind' }, h('option', { value: 'remind' }, T('Напоминать - проводить вручную')), h('option', { value: 'auto' }, T('Проводить автоматически')));
     const start = h('input', { type: 'date', value: today() });
     const end = h('input', { type: 'date', value: r.endDate || '' });
     const active = h('input', { type: 'checkbox' });
@@ -3822,12 +3822,12 @@
     body.append(h('div', { class: 'card flush' }, table([T('Операция'), T('Расписание'), T('Следующий срок'), { t: T('Сумма'), cls: 'num' }, ''], list.map((r) => h('tr', { class: r.active ? '' : 'reversed' },
       h('td', null, h('b', null, r.name), r.cpName ? h('div', { class: 'muted small' }, r.cpName) : null, r.lastError ? h('div', { class: 'alert error small' }, T('Остановлена: ') + r.lastError) : null),
       h('td', { class: 'small' }, FREQ_TEXT[r.freq], ', ', dayText(r.day), h('div', null, r.mode === 'auto' ? h('span', { class: 'badge ok' }, T('автоматически')) : h('span', { class: 'badge' }, T('напоминание')))),
-      h('td', { class: 'nowrap' }, r.active ? ruDate(r.nextDate) : '—', r.overdue ? h('div', null, h('span', { class: 'badge warn' }, T('пора'))) : null, h('div', { class: 'muted small' }, T('проведено: ') + (r.posted || 0))),
+      h('td', { class: 'nowrap' }, r.active ? ruDate(r.nextDate) : '-', r.overdue ? h('div', null, h('span', { class: 'badge warn' }, T('пора'))) : null, h('div', { class: 'muted small' }, T('проведено: ') + (r.posted || 0))),
       h('td', { class: 'num' }, money(r.total)),
       h('td', { class: 'nowrap' }, can('write') ? [
         r.active ? h('button', { class: 'btn small primary', type: 'button', onclick: (e) => busy(e.target, null, async () => {
           const res = await api('POST', `/api/recurring/${encodeURIComponent(r.id)}/post`, {});
-          toast(res.pending ? T('Срок проведён — сумма больше порога, ждёт подтверждения') : TF("Проведено: проводка №{0} от {1}", res.number, ruDate(res.date)));
+          toast(res.pending ? T('Срок проведён - сумма больше порога, ждёт подтверждения') : TF("Проведено: проводка №{0} от {1}", res.number, ruDate(res.date)));
           S.recurringDue = Math.max(0, (S.recurringDue || 0) - (r.overdue && r.mode === 'remind' ? 1 : 0));
           route();
         }) }, T('Провести срок ') + ruDate(r.nextDate)) : null, ' ',
@@ -3869,7 +3869,7 @@
     body.append(form);
     const r = await api('GET', '/api/reports/payouts' + qs({ from: from.value, to: to.value }));
     if (!r.rows.length) {
-      body.append(h('div', { class: 'card' }, h('p', { class: 'muted' }, TF('Выплат за период нет. Выплатой считается проводка, где счёт расчётов с персоналом ({0}) в дебете, а касса, банковский счёт или кошелёк — в кредите.', r.payrollAccounts.join(', ') || '—'))));
+      body.append(h('div', { class: 'card' }, h('p', { class: 'muted' }, TF('Выплат за период нет. Выплатой считается проводка, где счёт расчётов с персоналом ({0}) в дебете, а касса, банковский счёт или кошелёк - в кредите.', r.payrollAccounts.join(', ') || '-'))));
       return;
     }
     const chCodes = r.channels.map((c) => c.code);
@@ -3886,9 +3886,9 @@
       h('div', { class: 'card flush' }, table([T('Дата'), { t: NO, cls: 'num' }, T('Содержание'), T('Сотрудник'), T('Канал'), { t: T('Сумма'), cls: 'num' }],
         r.rows.map((x) => h('tr', { class: 'clickable', onclick: () => openEntry(x.entryId) },
           h('td', { class: 'nowrap' }, ruDate(x.date)), h('td', { class: 'num' }, x.number), h('td', null, x.description),
-          h('td', null, x.person || '—'), h('td', null, h('span', { class: 'code' }, x.channel), ' ', x.channelName),
+          h('td', null, x.person || '-'), h('td', null, h('span', { class: 'code' }, x.channel), ' ', x.channelName),
           h('td', { class: 'num' }, money(x.amount), x.fx !== null ? h('div', { class: 'muted small' }, fxText(x.fx, x.currency)) : null))))),
-      h('p', { class: 'muted small' }, TF('Счета расчётов с персоналом: {0}. Налоги и взносы с выплат начисляются обычными проводками — отчёт их не заменяет.', r.payrollAccounts.join(', '))));
+      h('p', { class: 'muted small' }, TF('Счета расчётов с персоналом: {0}. Налоги и взносы с выплат начисляются обычными проводками - отчёт их не заменяет.', r.payrollAccounts.join(', '))));
   }
 
   async function viewConsolidated(body, params) {
@@ -3897,14 +3897,14 @@
     body.append(form);
     if (S.companies.length < 2) body.append(h('div', { class: 'alert info' }, T('Сводный отчёт полезен, когда компаний несколько. Добавить компанию можно в «Администрирование» → «Компании».')));
     const r = await api('GET', '/api/reports/consolidated' + qs({ from: from.value, to: to.value, currency: cur.value }));
-    const m = (v) => (v === null || v === undefined ? '—' : money(v));
+    const m = (v) => (v === null || v === undefined ? '-' : money(v));
     body.append(
       r.missingRates.length ? h('div', { class: 'alert error' }, T('Нет курса для пересчёта: ') + r.missingRates.join(', ') + ' → ' + r.currency + T('. Добавьте курс в «Курсы валют», иначе эти компании не попадут в итог.')) : null,
       h('div', { class: 'kpis' }, kpi(T('Деньги, ') + r.currency, r.totals.money), kpi(T('Доходы'), r.totals.income), kpi(T('Расходы'), r.totals.expense), kpi(r.totals.profit >= 0 ? T('Прибыль') : T('Убыток'), Math.abs(r.totals.profit))),
       h('div', { class: 'card flush' }, table([T('Компания'), T('Курс'), { t: T('Деньги'), cls: 'num' }, { t: T('Доходы'), cls: 'num' }, { t: T('Расходы'), cls: 'num' }, { t: T('Результат'), cls: 'num' }, { t: T('Нам должны'), cls: 'num' }, { t: T('Мы должны'), cls: 'num' }], [
         ...r.rows.map((x) => h('tr', null,
           h('td', null, h('b', null, x.name), h('div', { class: 'muted small' }, x.currency)),
-          h('td', { class: 'small nowrap' }, x.currency === r.currency ? '—' : x.rate ? `1 ${x.currency} = ${(x.rate / 1e6).toFixed(4).replace('.', DEC)} ${r.currency}` : h('span', { class: 'badge danger' }, T('нет курса')), x.rateDate && x.currency !== r.currency ? h('div', { class: 'muted' }, ruDate(x.rateDate)) : null),
+          h('td', { class: 'small nowrap' }, x.currency === r.currency ? '-' : x.rate ? `1 ${x.currency} = ${(x.rate / 1e6).toFixed(4).replace('.', DEC)} ${r.currency}` : h('span', { class: 'badge danger' }, T('нет курса')), x.rateDate && x.currency !== r.currency ? h('div', { class: 'muted' }, ruDate(x.rateDate)) : null),
           ...['money', 'income', 'expense', 'profit', 'receivable', 'payable'].map((k) => h('td', { class: 'num' + (x.converted && x.converted[k] < 0 ? ' neg' : '') }, m(x.converted ? x.converted[k] : null), x.currency !== r.currency ? h('div', { class: 'muted small' }, money(x.own[k]) + ' ' + x.currency) : null)))),
         h('tr', { class: 'group' }, h('td', null, T('Итого, ') + r.currency), h('td', null), ...['money', 'income', 'expense', 'profit', 'receivable', 'payable'].map((k) => h('td', { class: 'num' }, money(r.totals[k])))),
       ])));
@@ -3954,7 +3954,7 @@
       h('dl', { class: 'meta' },
         h('dt', null, T('Компании')), h('dd', null, r.usage.companies, T(' из '), n(lim.maxCompanies)),
         h('dt', null, T('Пользователи')), h('dd', null, r.usage.users, T(' из '), n(lim.maxUsers)),
-        h('dt', null, T('Действует до')), h('dd', null, lim.expires ? ruDate(lim.expires) : lim.edition === 'basic' ? '—' : T('бессрочно')),
+        h('dt', null, T('Действует до')), h('dd', null, lim.expires ? ruDate(lim.expires) : lim.edition === 'basic' ? '-' : T('бессрочно')),
         h('dt', null, T('Код установки')), h('dd', { class: 'mono small' }, r.installation)),
       h('p', { class: 'muted small' }, T('Код установки сообщите поставщику: лицензия, выданная на него, работает только в этой установке. Ключ проверяется без интернета.')),
       err, field(T('Ключ лицензии'), key), h('div', { class: 'actions' }, save));
@@ -3993,9 +3993,9 @@
         ? h('div', { class: 'alert info' },
           r.applyAvailable
             ? [T('Изменения сети ещё не действуют. '), h('button', { class: 'btn small primary', type: 'button', onclick: (e) => applyNetworkNow(e.currentTarget) }, T('Применить сейчас'))]
-            : T('Изменения сети вступят в силу после перезапуска сервера: ярлык «Одем — остановить», затем «Одем» (или перезапуск службы).'))
+            : T('Изменения сети вступят в силу после перезапуска сервера: ярлык «Одем - остановить», затем «Одем» (или перезапуск службы).'))
         : null,
-      r.ca ? h('p', { class: 'small' }, connectFileLink(T('Файл «Odem-connect.cmd» для компьютеров сотрудников')), ' ', h('span', { class: 'muted' }, T('— доверие к серверу и ярлык на рабочем столе, без прав администратора.'))) : null
+      r.ca ? h('p', { class: 'small' }, connectFileLink(T('Файл «Odem-connect.cmd» для компьютеров сотрудников')), ' ', h('span', { class: 'muted' }, T('- доверие к серверу и ярлык на рабочем столе, без прав администратора.'))) : null
     ));
 
     // --- шаг 1: центр ---
@@ -4006,7 +4006,7 @@
     }) }, T('Создать удостоверяющий центр'));
     body.append(h('div', { class: 'card' },
       h('h2', null, T('1. Удостоверяющий центр '), r.ca ? h('span', { class: 'badge ok' }, T('создан')) : null),
-      h('p', { class: 'muted' }, T('Свой центр сертификации приложения: им подписываются сертификат сервера и сертификаты устройств сотрудников. Его ключ хранится зашифрованным ключом данных — выпускать сертификаты можно только при открытом хранилище.')),
+      h('p', { class: 'muted' }, T('Свой центр сертификации приложения: им подписываются сертификат сервера и сертификаты устройств сотрудников. Его ключ хранится зашифрованным ключом данных - выпускать сертификаты можно только при открытом хранилище.')),
       r.ca
         ? [h('dl', { class: 'meta' }, h('dt', null, T('Действует до')), h('dd', null, ruDateTime(r.ca.notAfter)), h('dt', null, T('Отпечаток SHA-256')), h('dd', { class: 'mono small' }, r.ca.fingerprint)),
           h('div', { class: 'actions' }, h('a', { class: 'btn', href: '/api/network/ca.cer', download: '' }, T('Скачать сертификат центра')), h('a', { class: 'btn ghost', href: '/api/network/client-setup.ps1', download: '' }, T('Скрипт для компьютеров сотрудников')))]
@@ -4055,8 +4055,8 @@
       chk(reqDev, T('Только зарегистрированные устройства (рекомендуется)'), T('Компьютер без сертификата устройства не увидит даже страницу входа. Украденный пароль бесполезен без устройства, а cookie сессии не работает на другом компьютере.')),
       chk(localOk, T('Разрешить вход на самом сервере без сертификата устройства'), T('Для администратора, работающего за компьютером-сервером.')),
       h('div', { class: 'row' },
-        field(T('Разрешённые подсети'), allowNets, T('пусто — любые; например 192.168.1.0/24')),
-        field(T('Администрирование только с адресов'), adminNets, T('пусто — с любых разрешённых'))),
+        field(T('Разрешённые подсети'), allowNets, T('пусто - любые; например 192.168.1.0/24')),
+        field(T('Администрирование только с адресов'), adminNets, T('пусто - с любых разрешённых'))),
       chk(adminDev, T('Администрирование только с устройств администратора'), T('Разделы «Администрирование» откроются только на устройствах, отмеченных ниже как «администратор».')),
       h('div', { class: 'actions' }, netBtn)));
 
@@ -4072,13 +4072,13 @@
       const dlg = dialog(T('Сертификат устройства «') + d.name + '»', h('div', null,
         h('p', null, T('Файл '), h('b', { class: 'mono' }, d.fileName), T(' скачан. Пароль от него показывается только сейчас:')),
         h('div', { class: 'fingerprint mono' }, d.password),
-        h('p', { class: 'muted' }, T('Передайте файл и пароль сотруднику разными способами (например, файл — на флешке, пароль — устно). Вместе с ними — сертификат центра и скрипт установки.'))), ok);
+        h('p', { class: 'muted' }, T('Передайте файл и пароль сотруднику разными способами (например, файл - на флешке, пароль - устно). Вместе с ними - сертификат центра и скрипт установки.'))), ok);
     }) }, T('Выпустить сертификат устройства'));
     const devRows = r.devices.map((d) => h('tr', { class: d.revokedAt ? 'reversed' : '' },
       h('td', null, h('b', null, d.name), d.admin ? h('span', null, ' ', h('span', { class: 'badge accent' }, T('администратор'))) : null, h('div', { class: 'muted small mono' }, d.serial.slice(0, 16))),
       h('td', { class: 'small' }, ruDateTime(d.issuedAt), h('div', { class: 'muted' }, d.issuedBy)),
       h('td', { class: 'small' }, ruDate(d.notAfter.slice(0, 10))),
-      h('td', { class: 'small' }, d.lastSeen ? [ruDateTime(d.lastSeen.at), h('div', { class: 'muted' }, d.lastSeen.ip)] : h('span', { class: 'muted' }, '—')),
+      h('td', { class: 'small' }, d.lastSeen ? [ruDateTime(d.lastSeen.at), h('div', { class: 'muted' }, d.lastSeen.ip)] : h('span', { class: 'muted' }, '-')),
       h('td', null, d.revokedAt ? h('span', { class: 'badge danger' }, T('отозван ') + ruDate(d.revokedAt.slice(0, 10))) : h('span', { class: 'badge ok' }, T('действует'))),
       h('td', { class: 'nowrap' }, d.revokedAt ? null : [
         h('button', { class: 'btn small ghost', type: 'button', onclick: (e) => busy(e.target, null, async () => {
@@ -4087,7 +4087,7 @@
         }) }, d.admin ? T('Снять «администратор»') : T('Сделать «администратор»')),
         ' ',
         h('button', { class: 'btn small danger', type: 'button', onclick: (e) => busy(e.target, null, async () => {
-          if (!(await confirmDialog(T('Отозвать сертификат «') + d.name + '»?', T('Устройство сразу потеряет доступ, открытые на нём сессии завершатся. Вернуть сертификат нельзя — только выпустить новый.'), T('Отозвать'), true))) return;
+          if (!(await confirmDialog(T('Отозвать сертификат «') + d.name + '»?', T('Устройство сразу потеряет доступ, открытые на нём сессии завершатся. Вернуть сертификат нельзя - только выпустить новый.'), T('Отозвать'), true))) return;
           await api('POST', `/api/devices/${d.serial}/revoke`, {});
           toast(T('Сертификат отозван'));
           route();
@@ -4095,7 +4095,7 @@
     ));
     body.append(h('div', { class: 'card' },
       h('h2', null, T('Устройства сотрудников '), h('span', { class: 'badge' }, r.devices.filter((d) => !d.revokedAt).length)),
-      h('p', { class: 'muted' }, T('Каждому компьютеру — свой сертификат. Ключ устройства импортируется как неэкспортируемый: скопировать его на другой компьютер нельзя. Потерянный или уволенного сотрудника — отзывайте.')),
+      h('p', { class: 'muted' }, T('Каждому компьютеру - свой сертификат. Ключ устройства импортируется как неэкспортируемый: скопировать его на другой компьютер нельзя. Потерянный или уволенного сотрудника - отзывайте.')),
       devErr,
       h('div', { class: 'row' }, field(T('Название устройства'), devName), h('label', { class: 'check' }, devAdmin, h('span', null, T('Устройство администратора')))),
       h('div', { class: 'actions' }, issueBtn),
@@ -4146,7 +4146,7 @@
         ? h('p', { class: 'muted small' }, T('Подтвердил '), a.ackBy, ' ', ruDateTime(a.ackAt), a.note ? ': «' + a.note + '»' : '')
         : can('admin') ? h('div', { class: 'actions' }, h('button', { class: 'btn small', type: 'button', onclick: () => ack(a) }, T('Подтвердить'))) : null
     );
-    const fp = r.audit ? r.audit.fingerprint.toUpperCase().match(/.{4}/g).join(' ') : '—';
+    const fp = r.audit ? r.audit.fingerprint.toUpperCase().match(/.{4}/g).join(' ') : '-';
     body.append(
       h('div', { class: 'card' },
         h('h2', null, T('Предупреждения '), open.length ? h('span', { class: 'badge danger' }, open.length) : h('span', { class: 'badge ok' }, T('нет'))),
@@ -4157,15 +4157,15 @@
           r.audit ? [
             h('div', { class: 'fingerprint mono' }, fp),
             h('p', { class: 'muted small' }, T('Запись №'), r.audit.seq, T(' от '), ruDateTime(r.audit.ts), '.'),
-            h('p', { class: 'muted' }, T('Время от времени записывайте номер и отпечаток вне компьютера — в бумажный журнал или письмо руководителю. Если позже у записи с тем же номером окажется другой отпечаток, журнал переписали.')),
+            h('p', { class: 'muted' }, T('Время от времени записывайте номер и отпечаток вне компьютера - в бумажный журнал или письмо руководителю. Если позже у записи с тем же номером окажется другой отпечаток, журнал переписали.')),
           ] : h('p', { class: 'muted' }, T('Журнал пуст.'))),
         h('div', { class: 'card' },
           h('h2', null, T('Защита от отката '), r.anchor.enabled ? h('span', { class: 'badge ok' }, T('включена')) : h('span', { class: 'badge warn' }, T('выключена'))),
           h('p', { class: 'muted' }, T('Номер версии данных и отпечаток журнала хранятся отдельно от хранилища. Если файл данных подменят старой копией, при следующем входе здесь появится предупреждение.')),
           h('dl', { class: 'meta' },
             h('dt', null, T('Версия данных')), h('dd', { class: 'mono' }, r.generation),
-            h('dt', null, T('Файл якоря')), h('dd', { class: 'mono small' }, r.anchor.file || '—'),
-            h('dt', null, T('Обновлён')), h('dd', null, r.anchor.at ? ruDateTime(r.anchor.at) : '—')),
+            h('dt', null, T('Файл якоря')), h('dd', { class: 'mono small' }, r.anchor.file || '-'),
+            h('dt', null, T('Обновлён')), h('dd', null, r.anchor.at ? ruDateTime(r.anchor.at) : '-')),
           h('p', { class: 'muted small' }, T('Надёжнее держать якорь на другом диске или сервере: параметр anchorDir в config.json.')))),
       h('div', { class: 'card' },
         h('h2', null, T('Доступ к папкам '), !r.folders ? h('span', { class: 'badge warn' }, T('не настраивался')) : r.folders.every((f) => f.ok) ? h('span', { class: 'badge ok' }, T('только у сервера')) : h('span', { class: 'badge danger' }, T('есть посторонние'))),
@@ -4195,11 +4195,11 @@
     return h('div', { class: 'card' },
       h('h2', null, T('События за 7 дней')),
       h('div', { class: 'sec-kpis' }, kpis.map(([label, v]) => h('div', { class: 'sec-kpi' + (v ? ' hot' : '') }, h('b', null, v), h('span', null, label)))),
-      ev.blocked.length ? h('div', { class: 'alert error' }, h('b', null, T('Сейчас заблокированы: ')), ev.blocked.map((b) => TF("{0} ({1}, {2} попыток, до {3})", b.label || '—', KIND[b.kind] || b.kind, b.fails, new Date(b.until).toLocaleTimeString(LOCALE))).join('; ')) : null,
+      ev.blocked.length ? h('div', { class: 'alert error' }, h('b', null, T('Сейчас заблокированы: ')), ev.blocked.map((b) => TF("{0} ({1}, {2} попыток, до {3})", b.label || '-', KIND[b.kind] || b.kind, b.fails, new Date(b.until).toLocaleTimeString(LOCALE))).join('; ')) : null,
       ev.recent.length
         ? table([T('Время'), T('Пользователь'), T('Событие'), T('Подробности')], ev.recent.map((a) => h('tr', null,
           h('td', { class: 'nowrap small' }, ruDateTime(a.ts)),
-          h('td', null, a.username || (a.details && a.details.username) || h('span', { class: 'muted' }, '—')),
+          h('td', null, a.username || (a.details && a.details.username) || h('span', { class: 'muted' }, '-')),
           h('td', null, ACTIONS[a.action] || a.action),
           h('td', { class: 'small mono' }, detailsText(a)))))
         : h('p', { class: 'muted' }, T('Событий безопасности не было.')));
@@ -4236,7 +4236,7 @@
     }) }, T('Сохранить'));
     const test = h('button', { class: 'btn', type: 'button', disabled: s.enabled ? null : true, onclick: (e) => busy(e.target, err, async () => {
       await api('POST', '/api/security/syslog/test', {});
-      toast(T('Тестовое событие отправлено — проверьте сервер журналов'));
+      toast(T('Тестовое событие отправлено - проверьте сервер журналов'));
     }) }, T('Отправить тестовое событие'));
     return h('div', { class: 'card' },
       h('h2', null, T('Пересылка журнала (syslog) '), s.enabled ? h('span', { class: 'badge ok' }, T('включена')) : h('span', { class: 'badge' }, T('выключена'))),
@@ -4253,7 +4253,7 @@
       const ok = await confirmDialog(m.bound ? T('Снять привязку к компьютеру?') : T('Привязать хранилище к этому компьютеру?'),
         m.bound
           ? T('Файл хранилища и копии снова будут открываться паролем на любом компьютере.')
-          : T('Пароли будут работать только на этом компьютере и под этой учётной записью Windows. Украденный файл или копия не откроются даже с паролем. Для переноса на новый компьютер понадобится ключ восстановления — проверьте, что он у вас есть.'),
+          : T('Пароли будут работать только на этом компьютере и под этой учётной записью Windows. Украденный файл или копия не откроются даже с паролем. Для переноса на новый компьютер понадобится ключ восстановления - проверьте, что он у вас есть.'),
         m.bound ? T('Снять привязку') : T('Привязать'), m.bound);
       if (!ok) return;
       const res = await api('POST', '/api/security/machine-binding', { enable: !m.bound });
@@ -4263,7 +4263,7 @@
     return h('div', { class: 'card' },
       h('h2', null, T('Привязка к компьютеру '), m.bound ? h('span', { class: 'badge ok' }, T('включена')) : h('span', { class: 'badge' }, T('выключена'))),
       h('p', { class: 'muted' }, T('Ключи паролей дополнительно шифруются средствами Windows (DPAPI): их может расшифровать только учётная запись, под которой работает сервер, на этом компьютере. Файл хранилища или резервная копия, вынесенные с компьютера, открываются только ключом восстановления.')),
-      m.bound ? h('p', { class: 'muted small' }, T('Включена '), ruDateTime(m.since), T('. При переносе на другой компьютер войдите ключом восстановления — привязка снимется, остальным пользователям нужно будет выдать новые пароли.')) : null,
+      m.bound ? h('p', { class: 'muted small' }, T('Включена '), ruDateTime(m.since), T('. При переносе на другой компьютер войдите ключом восстановления - привязка снимется, остальным пользователям нужно будет выдать новые пароли.')) : null,
       can('admin') ? h('div', { class: 'actions' }, toggle) : null);
   }
 
@@ -4344,7 +4344,7 @@
     field(T('Пользователь'), user), field(T('Раздел'), kind), field(T('С'), from), field(T('По'), to),
     h('button', { class: 'btn primary', type: 'submit' }, T('Показать')));
     body.append(
-      h('p', { class: 'muted' }, T('Просмотры данных записываются в зашифрованное хранилище: кто, когда, с какого адреса и что открыл, без самих данных. Изменения и выгрузки — в журнале аудита.')),
+      h('p', { class: 'muted' }, T('Просмотры данных записываются в зашифрованное хранилище: кто, когда, с какого адреса и что открыл, без самих данных. Изменения и выгрузки - в журнале аудита.')),
       form, list);
     let usersFilled = false;
     async function load() {
@@ -4358,8 +4358,8 @@
         h('td', { class: 'nowrap' }, ruDateTime(a.ts)),
         h('td', null, a.username),
         h('td', null, VIEW_KINDS[a.kind] || a.kind),
-        h('td', null, a.company || '—', a.target ? h('div', { class: 'muted small' }, a.target) : null),
-        h('td', { class: 'mono small' }, a.ip || '—'))));
+        h('td', null, a.company || '-', a.target ? h('div', { class: 'muted small' }, a.target) : null),
+        h('td', { class: 'mono small' }, a.ip || '-'))));
       fill(list,
         table([T('Время'), T('Пользователь'), T('Раздел'), T('Что открыто'), T('Адрес')], rows, { empty: T('За этот период просмотров нет') }),
         offset < r.total ? h('div', { class: 'dlg-foot' }, h('button', { class: 'btn', type: 'button', onclick: (e) => busy(e.target, null, load) }, T('Показать ещё'))) : null);
@@ -4388,14 +4388,14 @@
       }) }, T('Выключить')) : null;
       fill(card,
         h('h2', null, T('Синхронизация между компьютерами'), ' ', s.enabled ? h('span', { class: 'badge ok' }, T('включена')) : h('span', { class: 'badge' }, T('выключена'))),
-        h('p', { class: 'muted' }, T('Учёт можно вести на нескольких компьютерах по очереди через общую папку: OneDrive, Яндекс Диск или сетевую. В папку уходит только шифр — тот же зашифрованный файл и вложения, что на диске; ключа там нет. Пока учёт открыт на одном компьютере, другой не войдёт; после блокировки — войдёт и получит свежую версию.')),
-        s.machineBound ? h('div', { class: 'alert warn' }, T('Хранилище привязано к этому компьютеру — на другом его не открыть. Снимите привязку на странице «Безопасность», чтобы включить синхронизацию.')) : null,
+        h('p', { class: 'muted' }, T('Учёт можно вести на нескольких компьютерах по очереди через общую папку: OneDrive, Яндекс Диск или сетевую. В папку уходит только шифр - тот же зашифрованный файл и вложения, что на диске; ключа там нет. Пока учёт открыт на одном компьютере, другой не войдёт; после блокировки - войдёт и получит свежую версию.')),
+        s.machineBound ? h('div', { class: 'alert warn' }, T('Хранилище привязано к этому компьютеру - на другом его не открыть. Снимите привязку на странице «Безопасность», чтобы включить синхронизацию.')) : null,
         s.conflict ? h('div', { class: 'alert error' }, TF('Синхронизация остановлена: в папке версия, изменённая на компьютере «{0}» в обход блокировки. Ничего не перезаписано. Сохраните архивы на обоих компьютерах и включите синхронизацию заново на том, где учёт верный.', s.conflict.other || '?')) : null,
         s.error ? h('div', { class: 'alert error' }, TF('Папка недоступна: {0}', s.error)) : null,
         s.enabled ? h('dl', { class: 'meta' },
           h('dt', null, T('Этот компьютер')), h('dd', null, s.node),
           h('dt', null, T('Папка')), h('dd', { class: 'mono small' }, s.dir),
-          h('dt', null, T('Последняя отправка')), h('dd', null, s.lastPush ? ruDateTime(s.lastPush) : '—'),
+          h('dt', null, T('Последняя отправка')), h('dd', null, s.lastPush ? ruDateTime(s.lastPush) : '-'),
           h('dt', null, T('Сейчас пишет')), h('dd', null, s.mirror && s.mirror.writer ? (s.mirror.writer.me ? T('этот компьютер') : s.mirror.writer.label) : T('никто'))) : null,
         err,
         h('div', { class: 'row' }, field(T('Папка синхронизации'), dir, T('полный путь; в ней появится подпапка odem-sync')), h('div', { class: 'actions' }, on, off)),
@@ -4432,7 +4432,7 @@
       e.preventDefault();
       busy(save, err, async () => {
         if ((closed.value || null) !== (s.closedUntil || null) && closed.value < (s.closedUntil || '') &&
-          !(await confirmDialog(T('Открыть закрытый период?'), T('Вы переносите дату закрытия назад — в ранее закрытом периоде снова можно будет делать проводки. Действие будет записано в журнал аудита.'), T('Открыть период'), true))) return;
+          !(await confirmDialog(T('Открыть закрытый период?'), T('Вы переносите дату закрытия назад - в ранее закрытом периоде снова можно будет делать проводки. Действие будет записано в журнал аудита.'), T('Открыть период'), true))) return;
         const r = await api('PATCH', '/api/settings', { archiveDir: archDir.value, archiveAuto: archAuto.checked, ratesAutoFetch: ratesAuto.checked, orgName: org.value, telegram: tg.value, idleMinutes: Number(idle.value), sessionMaxHours: Number(maxH.value), closedUntil: closed.value || null, require2fa: req2fa.checked, dualControl: dual.checked, passwordMinLength: Number(minLen.value), exportPolicy: expPol.value });
         if (r.pendingMessage) toast(r.pendingMessage);
         S.settings = r;
@@ -4447,7 +4447,7 @@
         const r = await api('POST', '/api/backups/export');
         toast(T('Архив сохранён: ') + r.file);
       }) }, T('Скопировать сейчас'))),
-      h('label', { class: 'check' }, archAuto, h('span', null, h('b', null, T('Копировать архив в эту папку каждый день')), h('div', { class: 'muted small' }, T('Хранятся 14 последних архивов. Архив зашифрован — облако его не прочитает.')))),
+      h('label', { class: 'check' }, archAuto, h('span', null, h('b', null, T('Копировать архив в эту папку каждый день')), h('div', { class: 'muted small' }, T('Хранятся 14 последних архивов. Архив зашифрован - облако его не прочитает.')))),
       h('label', { class: 'check' }, ratesAuto, h('span', null, h('b', null, T('Загружать официальные курсы ЦБ РФ и ЕЦБ')), h('div', { class: 'muted small' }, T('Раз в день при входе. Наружу уходит только запрос курсов на дату; данные учёта не отправляются.')))),
       h('div', { class: 'row' },
         field(T('Автоблокировка, мин'), idle, T('при бездействии')),
@@ -4484,7 +4484,7 @@
             h('td', { class: 'mono small' }, b.name),
             h('td', { class: 'nowrap' }, ruDateTime(b.createdAt)),
             h('td', { class: 'num' }, TF("{0} КБ", Math.ceil(b.size / 1024)), b.attachments ? h('div', { class: 'muted small' }, TF("+ {0} док.", b.attachments)) : null),
-            h('td', null, r ? (r.ok ? h('span', { class: 'badge ok' }, TF("OK: {0} проводок{1}", r.entries, r.attachments ? TF(", {0} док.", r.attachments) : '')) : h('span', { class: 'badge danger', title: r.error || '' }, T('ошибка'))) : h('span', { class: 'muted' }, '—')),
+            h('td', null, r ? (r.ok ? h('span', { class: 'badge ok' }, TF("OK: {0} проводок{1}", r.entries, r.attachments ? TF(", {0} док.", r.attachments) : '')) : h('span', { class: 'badge danger', title: r.error || '' }, T('ошибка'))) : h('span', { class: 'muted' }, '-')),
             h('td', null, h('a', { class: 'btn small', href: '/api/backups/archive/' + encodeURIComponent(b.name), download: '', onclick: async (e) => {
               if (S.elevatedUntil > Date.now()) return;
               e.preventDefault();
@@ -4510,7 +4510,7 @@
     }) }, T('Проверить все копии'));
     body.append(h('div', { class: 'card' },
       h('h2', null, T('Резервные копии')),
-      h('p', { class: 'muted' }, T('Копия — это тот же зашифрованный файл: без пароля или ключа восстановления она бесполезна. «Скачать архив» сохраняет копию одним ZIP-файлом вместе со всеми документами — его можно хранить на флешке или в облаке. Восстановление: остановите сервер и выполните '), h('span', { class: 'mono' }, T('npm run restore -- <архив.zip>')), '.'),
+      h('p', { class: 'muted' }, T('Копия - это тот же зашифрованный файл: без пароля или ключа восстановления она бесполезна. «Скачать архив» сохраняет копию одним ZIP-файлом вместе со всеми документами - его можно хранить на флешке или в облаке. Восстановление: остановите сервер и выполните '), h('span', { class: 'mono' }, T('npm run restore -- <архив.zip>')), '.'),
       h('div', { class: 'actions' }, mk, vf),
       bstatus,
       blist
@@ -4537,8 +4537,8 @@
       if (!(await confirmDialog(T('Перевыпустить ключ восстановления?'), T('Старый ключ сразу перестанет действовать. Новый будет показан один раз.'), T('Перевыпустить'), true))) return;
       const r = await api('POST', '/api/recovery-key', { password: rpw.value, ...(rsplit.checked ? { split: { n: Number(rn.value), k: Number(rk.value) } } : {}) });
       rpw.value = '';
-      if (r.shares) fill(rout, h('div', { class: 'alert warn' }, T('Новый ключ — частями. Части показываются один раз:')), sharesBlock(r));
-      else fill(rout, h('div', { class: 'alert warn' }, T('Новый ключ восстановления — сохраните его офлайн, он больше не будет показан:')), h('div', { class: 'recovery-key' }, r.recoveryKey));
+      if (r.shares) fill(rout, h('div', { class: 'alert warn' }, T('Новый ключ - частями. Части показываются один раз:')), sharesBlock(r));
+      else fill(rout, h('div', { class: 'alert warn' }, T('Новый ключ восстановления - сохраните его офлайн, он больше не будет показан:')), h('div', { class: 'recovery-key' }, r.recoveryKey));
     }) }, T('Перевыпустить ключ'));
     body.append(h('div', { class: 'card' },
       h('h2', null, T('Ключ восстановления')),
@@ -4578,16 +4578,16 @@
           h('dt', null, T('Среда')), h('dd', { class: 'mono small' }, 'Node.js ' + a.node),
           h('dt', null, T('Лицензия')), h('dd', null, S.license && S.license.licensee ? S.license.licensee : T('Демо-версия')),
           h('dt', null, T('Поддержка')), h('dd', null, mail(a.supportEmail), a.supportUrl ? [' · ', h('a', { href: a.supportUrl, target: '_blank', rel: 'noopener noreferrer' }, a.supportUrl)] : null),
-          h('dt', null, T('Уязвимости')), h('dd', null, mail(a.securityEmail), h('div', { class: 'muted small' }, T('Сообщайте о проблемах безопасности на этот адрес, а не в открытых каналах. Порядок — в файле SECURITY.md.'))))),
+          h('dt', null, T('Уязвимости')), h('dd', null, mail(a.securityEmail), h('div', { class: 'muted small' }, T('Сообщайте о проблемах безопасности на этот адрес, а не в открытых каналах. Порядок - в файле SECURITY.md.'))))),
       h('div', { class: 'card' },
         h('h2', null, T('Политика конфиденциальности')),
         h('p', null, T('Одем не собирает и не передаёт ваши данные: ни поставщику, ни третьим лицам. В программе нет аналитики, телеметрии, рекламы и автоматических обновлений.')),
         h('ul', null,
-          h('li', null, T('Учёт, документы и журналы хранятся только на вашем компьютере (или сервере вашей сети) и зашифрованы. Ключ — пароли пользователей и ключ восстановления; у поставщика его нет.')),
+          h('li', null, T('Учёт, документы и журналы хранятся только на вашем компьютере (или сервере вашей сети) и зашифрованы. Ключ - пароли пользователей и ключ восстановления; у поставщика его нет.')),
           h('li', null, T('Резервные копии и выгрузки для внешней проверки зашифрованы так же; без пароля или ключа восстановления их не прочитать.')),
           h('li', null, T('В интернет программа обращается только если это включил администратор: загрузка официальных курсов валют (запрашиваются только курсы, данные учёта не передаются) и пересылка журнала в ваш syslog-сервер.')),
-          h('li', null, T('Файлы, которые вы выгружаете (CSV, XML, PDF), сохраняются без шифрования — храните их в защищённой папке.'))),
-        h('p', { class: 'muted small' }, TF('Сейчас включено: загрузка курсов — {0}; пересылка журнала в syslog — {1}.', a.outbound.rates ? T('да') : T('нет'), a.outbound.syslog ? T('да') : T('нет')))));
+          h('li', null, T('Файлы, которые вы выгружаете (CSV, XML, PDF), сохраняются без шифрования - храните их в защищённой папке.'))),
+        h('p', { class: 'muted small' }, TF('Сейчас включено: загрузка курсов - {0}; пересылка журнала в syslog - {1}.', a.outbound.rates ? T('да') : T('нет'), a.outbound.syslog ? T('да') : T('нет')))));
   }
 
   function sessionsCard() {
@@ -4597,7 +4597,7 @@
       const others = list.filter((s) => !s.current);
       fill(card,
         h('h2', null, T('Активные сессии '), h('span', { class: 'badge' }, list.length)),
-        h('p', { class: 'muted' }, T('Где сейчас открыт вход под вашим именем. Незнакомая сессия — повод завершить её и сменить пароль.')),
+        h('p', { class: 'muted' }, T('Где сейчас открыт вход под вашим именем. Незнакомая сессия - повод завершить её и сменить пароль.')),
         h('div', { class: 'list' }, list.map((s) => h('div', { class: 'li' },
           h('span', null, h('b', null, uaLabel(s.ua)), s.current ? h('span', { class: 'badge ok' }, T(' эта сессия')) : null,
             h('div', { class: 'muted small' }, s.ip, T(' · вход '), ruDateTime(s.createdAt), T(' · активность '), ruDateTime(s.lastSeen))),
@@ -4633,7 +4633,7 @@
           const r = await api('POST', '/api/me/passkey/finish', { credential, name: name.value });
           S.user.passkeys = r.passkeys;
           S.user.mustEnroll2fa = false;
-          toast(T('Windows Hello привязан — используйте его при следующем входе'));
+          toast(T('Windows Hello привязан - используйте его при следующем входе'));
           await onDone();
         });
       },
@@ -4656,7 +4656,7 @@
         list,
         passkeySupported()
           ? passkeyAddForm(async () => render())
-          : h('div', { class: 'alert info' }, T('Windows Hello работает только по адресу '), h('a', { href: localhostUrl() }, localhostUrl()), T(' — откройте приложение по нему.'))
+          : h('div', { class: 'alert info' }, T('Windows Hello работает только по адресу '), h('a', { href: localhostUrl() }, localhostUrl()), T(' - откройте приложение по нему.'))
       );
     };
     const remove = (k) => {
@@ -4699,9 +4699,9 @@
       const off = h('button', { class: 'btn danger', type: 'submit' }, T('Отключить 2FA'));
       fill(card,
         h('h2', null, T('Двухфакторная аутентификация '), h('span', { class: 'badge ok' }, T('включена'))),
-        h('p', { class: 'muted' }, T('При входе запрашивается код из приложения-аутентификатора. Если потеряете телефон — обратитесь к администратору; администратор может восстановить доступ ключом восстановления.')),
+        h('p', { class: 'muted' }, T('При входе запрашивается код из приложения-аутентификатора. Если потеряете телефон - обратитесь к администратору; администратор может восстановить доступ ключом восстановления.')),
         S.settings.require2fa
-          ? h('div', { class: 'alert info' }, T('Администратор требует 2FA для всех — отключить её нельзя.'))
+          ? h('div', { class: 'alert info' }, T('Администратор требует 2FA для всех - отключить её нельзя.'))
           : h('form', {
             onsubmit: (e) => {
               e.preventDefault();

@@ -1,0 +1,10 @@
+:root{
+ --graphite-0:#0b0b0e;--graphite-1:#111016;--graphite-2:#19171f;--graphite-3:#211d29;--graphite-4:#302b39;--graphite-5:#443c50;
+ --chrome-line:#36323e;--chrome-ink:#efede9;--chrome-ink-3:#aaa7b3;
+ --ruby:#795399;--ruby-hi:#bd99eb;--ruby-light:#d6bdfa;--ruby-deep:#493658;--ruby-glow:#b691e732;
+ --ruby-grad:linear-gradient(135deg,#8059a8,#563b71);--accent-ink:#d6bdfa;--accent-soft:#30253d
+}
+.topbar .brand{font-family:Georgia,serif;letter-spacing:.08em}
+.nav-link.active{background:linear-gradient(90deg,#4a355d,transparent);box-shadow:inset 0 0 0 1px #c5a7ed33}
+.sanctum .rose{background-image:url("../assets/rite/orbit.svg");opacity:.48}
+.sanctum{filter:hue-rotate(-70deg)}
