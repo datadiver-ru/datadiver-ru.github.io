@@ -1,0 +1,36 @@
+# AXIOM RITE
+
+> ISHARADJA. Software, security tools, games and visual studies. Public project information in Russian and English.
+
+## Project directory
+
+- [Projects JSON](https://datadiver-ru.github.io/projects.json)
+- [GitHub](https://github.com/FpvPrince)
+- [Адамант - AXIOM RITE](https://datadiver-ru.github.io/adamant.html): Проверка безопасности Windows и локальной сети. В отчёте видно, какие настройки требуют внимания и как их изменить.
+- [Хроника Одема - AXIOM RITE](https://datadiver-ru.github.io/chronicle.html): История версий. Для каждого выпуска собраны новые функции и изменения в работе программы.
+- [Демо Одема - AXIOM RITE](https://datadiver-ru.github.io/demo.html): Проверьте проводки и откройте отчёты на вымышленных данных. Демо работает в браузере.
+- [Adamant - AXIOM RITE](https://datadiver-ru.github.io/en/adamant.html): Security checks for Windows and local networks. The report identifies settings that need attention and explains how to change them.
+- [Odem releases - AXIOM RITE](https://datadiver-ru.github.io/en/chronicle.html): Explore new features and changes to the application by release.
+- [Odem demo - AXIOM RITE](https://datadiver-ru.github.io/en/demo.html): Explore transactions and reports using fictional records. The demo runs in your browser. You can change the language inside the app.
+- [FPV Game | AXIOM RITE](https://datadiver-ru.github.io/en/fpv.html): One valley. Three points of view.
+- [AXIOM RITE · Software, security and games](https://datadiver-ru.github.io/en/): Projects by ISHARADJA. Business software, network security and games built with Godot and Unreal Engine.
+- [AXIOM JOURNAL | AXIOM RITE](https://datadiver-ru.github.io/en/journal.html): How applications handle data. Select a stage in each diagram to see the details.
+- [Kira - AXIOM RITE](https://datadiver-ru.github.io/en/kira.html): Kira is the face of Data Diver. Through her stories I explain where personal data goes and how to control access to it.
+- [AXIOM LAB | AXIOM RITE](https://datadiver-ru.github.io/en/lab.html): Choose a scene. Move across the canvas or use the sliders.
+- [MOONFALLEN · Sovereigns | AXIOM RITE](https://datadiver-ru.github.io/en/moonfallen.html): From orders in the harbour to the first strike on deck.
+- [Odem - AXIOM RITE](https://datadiver-ru.github.io/en/odem.html): Accounting for a single computer or an office network. Records stay local and each change goes into a signed audit log.
+- [Opal - AXIOM RITE](https://datadiver-ru.github.io/en/opal.html): A messenger that connects over Tor without requiring a phone number.
+- [Pocket - shared budget for couples | AXIOM RITE](https://datadiver-ru.github.io/en/pocket.html): How much can you spend until payday? Pocket accounts for bills, explains your daily limit and syncs expenses between two phones. Works offline and with Telegram.
+- [Project index | AXIOM RITE](https://datadiver-ru.github.io/en/projects.html): Platforms, technologies and features across 17 projects.
+- [Privacy stones - AXIOM RITE](https://datadiver-ru.github.io/en/stones.html): Three tools for protecting data. Choose a task - keep financial records, inspect a computer or exchange messages.
+- [FPV Game | AXIOM RITE](https://datadiver-ru.github.io/fpv.html): Одна долина. Три точки наблюдения.
+- [AXIOM RITE · Разработка, безопасность и игры](https://datadiver-ru.github.io/): Проекты ISHARADJA. Инструменты для бизнеса, аудит сетей и разработка игр на Godot и Unreal Engine.
+- [AXIOM JOURNAL | AXIOM RITE](https://datadiver-ru.github.io/journal.html): Как приложения работают с данными. Выберите этап на схеме, чтобы увидеть подробности.
+- [Кира - AXIOM RITE](https://datadiver-ru.github.io/kira.html): Кира - символ проекта Data Diver. Через её истории я объясняю, куда попадают личные данные и как ограничить доступ к ним.
+- [AXIOM LAB | AXIOM RITE](https://datadiver-ru.github.io/lab.html): Выберите сцену. Двигайте указатель по холсту или используйте ползунки.
+- [MOONFALLEN · Sovereigns | AXIOM RITE](https://datadiver-ru.github.io/moonfallen.html): От приказа в порту до первого удара на палубе.
+- [Одем - AXIOM RITE](https://datadiver-ru.github.io/odem.html): Бухгалтерия для одного компьютера или офисной сети. Проводки хранятся локально, каждое изменение попадает в подписанный журнал.
+- [Опал - AXIOM RITE](https://datadiver-ru.github.io/opal.html): Мессенджер без привязки к номеру телефона. Для подключения к сети используется Tor.
+- [Pocket - общий бюджет для двоих | AXIOM RITE](https://datadiver-ru.github.io/pocket.html): Какой лимит на сегодня до зарплаты? Pocket учитывает будущие счета, объясняет расчёт и синхронизирует расходы с двух телефонов. Работает офлайн и с Telegram.
+- [Паспорта проектов | AXIOM RITE](https://datadiver-ru.github.io/projects.html): Платформы, технологии и возможности 17 проектов.
+- [Камни приватности - AXIOM RITE](https://datadiver-ru.github.io/stones.html): Три продукта для защиты данных. Выберите задачу - вести учёт, проверить компьютер или обмениваться сообщениями.

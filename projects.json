@@ -1,0 +1,277 @@
+{
+  "site": "https://datadiver-ru.github.io/",
+  "projects": {
+    "pocket": {
+      "en": {
+        "name": "Pocket",
+        "description": "A shared budget for two. Check the daily limit step by step, share shopping lists and log expenses via Telegram.",
+        "url": "https://datadiver-ru.github.io/en/pocket.html",
+        "technology": "JavaScript · PWA · Cloudflare Workers · D1 · Telegram",
+        "status": "Showcase"
+      },
+      "ru": {
+        "name": "Pocket",
+        "description": "Бюджет для двоих. Дневной лимит с расчётом по шагам, общие покупки и учёт расходов через Telegram.",
+        "url": "https://datadiver-ru.github.io/pocket.html",
+        "technology": "JavaScript · PWA · Cloudflare Workers · D1 · Telegram",
+        "status": "Витрина"
+      }
+    },
+    "odem": {
+      "en": {
+        "name": "Odem",
+        "description": "Accounting with local encryption and a transaction log.",
+        "url": "https://datadiver-ru.github.io/en/odem.html",
+        "technology": "Node.js · Windows",
+        "status": "Beta"
+      },
+      "ru": {
+        "name": "Одем",
+        "description": "Бухгалтерия с локальным шифрованием и журналом операций.",
+        "url": "https://datadiver-ru.github.io/odem.html",
+        "technology": "Node.js · Windows",
+        "status": "Бета"
+      }
+    },
+    "nexus": {
+      "en": {
+        "name": "GameDev Nexus",
+        "description": "Search 257 game development resources offline.",
+        "url": "https://github.com/FpvPrince/gamedev-nexus",
+        "technology": "Python · HTML",
+        "status": "Open source"
+      },
+      "ru": {
+        "name": "GameDev Nexus",
+        "description": "Офлайн-поиск по 257 ресурсам для разработки игр.",
+        "url": "https://github.com/FpvPrince/gamedev-nexus",
+        "technology": "Python · HTML",
+        "status": "Открытый код"
+      }
+    },
+    "flipper": {
+      "en": {
+        "name": "Flipper Apps",
+        "description": "An NFC game, a card reader and a radio interference monitor.",
+        "url": "https://github.com/FpvPrince/flipper-apps",
+        "technology": "Flipper Zero · C",
+        "status": "Open source"
+      },
+      "ru": {
+        "name": "Flipper Apps",
+        "description": "Игра с NFC-метками, просмотр данных карты и мониторинг радиопомех.",
+        "url": "https://github.com/FpvPrince/flipper-apps",
+        "technology": "Flipper Zero · C",
+        "status": "Открытый код"
+      }
+    },
+    "moonfallen": {
+      "en": {
+        "name": "MOONFALLEN · Sovereigns",
+        "description": "Manage a town, defend the gates and lead a boarding party in close combat.",
+        "url": "https://datadiver-ru.github.io/en/moonfallen.html",
+        "technology": "Godot",
+        "status": "In development"
+      },
+      "ru": {
+        "name": "MOONFALLEN · Sovereigns",
+        "description": "Управление городом, осады и абордаж. Камера переходит от общего плана к бою на палубе.",
+        "url": "https://datadiver-ru.github.io/moonfallen.html",
+        "technology": "Godot",
+        "status": "В разработке"
+      }
+    },
+    "fpv": {
+      "en": {
+        "name": "FPV Game",
+        "description": "One valley from three perspectives. Fly in formation, take the cockpit view or follow a tank along the river.",
+        "url": "https://datadiver-ru.github.io/en/fpv.html",
+        "technology": "Unreal Engine",
+        "status": "In development"
+      },
+      "ru": {
+        "name": "FPV Game",
+        "description": "Одна долина с трёх ракурсов. Полёт в строю, вид из кабины и движение бронетехники у реки.",
+        "url": "https://datadiver-ru.github.io/fpv.html",
+        "technology": "Unreal Engine",
+        "status": "В разработке"
+      }
+    },
+    "forge": {
+      "en": {
+        "name": "AXIOM FORGE",
+        "description": "A virtual office prototype for assigning tasks and reviewing work.",
+        "url": "https://datadiver-ru.github.io/en/index.html#forge",
+        "technology": "Web",
+        "status": "Prototype"
+      },
+      "ru": {
+        "name": "AXIOM FORGE",
+        "description": "Прототип виртуального офиса для постановки задач и проверки результатов.",
+        "url": "https://datadiver-ru.github.io/index.html#forge",
+        "technology": "Web",
+        "status": "Прототип"
+      }
+    },
+    "diver": {
+      "en": {
+        "name": "Data Diver",
+        "description": "An office network assessment with a live customer view and a prioritized report.",
+        "url": "https://github.com/FpvPrince/datadiver",
+        "technology": "Node.js · PowerShell",
+        "status": "Showcase"
+      },
+      "ru": {
+        "name": "Data Diver",
+        "description": "Аудит офисной сети. Заказчик видит ход проверки и получает план исправлений.",
+        "url": "https://github.com/FpvPrince/datadiver",
+        "technology": "Node.js · PowerShell",
+        "status": "Витрина"
+      }
+    },
+    "adamant": {
+      "en": {
+        "name": "Adamant",
+        "description": "Local security checks for computers and networks.",
+        "url": "https://datadiver-ru.github.io/en/adamant.html",
+        "technology": "Windows · JavaScript",
+        "status": "Released"
+      },
+      "ru": {
+        "name": "Адамант",
+        "description": "Локальная проверка защиты компьютера и сети.",
+        "url": "https://datadiver-ru.github.io/adamant.html",
+        "technology": "Windows · JavaScript",
+        "status": "Выпущен"
+      }
+    },
+    "opal": {
+      "en": {
+        "name": "Opal",
+        "description": "A messenger that uses Tor and requires no phone number.",
+        "url": "https://datadiver-ru.github.io/en/opal.html",
+        "technology": "Rust · Flutter",
+        "status": "In development"
+      },
+      "ru": {
+        "name": "Опал",
+        "description": "Мессенджер с подключением через Tor без номера телефона.",
+        "url": "https://datadiver-ru.github.io/opal.html",
+        "technology": "Rust · Flutter",
+        "status": "В разработке"
+      }
+    },
+    "toolbox": {
+      "en": {
+        "name": "Kira’s Toolbox",
+        "description": "Remove photo metadata, check passwords and review startup programs.",
+        "url": "https://github.com/datadiver-ru/kira-toolbox",
+        "technology": "Python · PowerShell",
+        "status": "Open source"
+      },
+      "ru": {
+        "name": "Kira’s Toolbox",
+        "description": "Удаление метаданных фотографий, проверка паролей и аудит автозапуска.",
+        "url": "https://github.com/datadiver-ru/kira-toolbox",
+        "technology": "Python · PowerShell",
+        "status": "Открытый код"
+      }
+    },
+    "ascii-black-hole": {
+      "en": {
+        "name": "ASCII Black Hole",
+        "description": "Light bends around a black hole",
+        "url": "https://datadiver-ru.github.io/en/lab.html#ascii-black-hole",
+        "technology": "Python",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "ASCII Black Hole",
+        "description": "Свет огибает чёрную дыру",
+        "url": "https://datadiver-ru.github.io/lab.html#ascii-black-hole",
+        "technology": "Python",
+        "status": "Эксперимент"
+      }
+    },
+    "ascii-rose": {
+      "en": {
+        "name": "ASCII Rose",
+        "description": "A rose opens above water",
+        "url": "https://datadiver-ru.github.io/en/lab.html#ascii-rose",
+        "technology": "JavaScript",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "ASCII Rose",
+        "description": "Роза раскрывается над водой",
+        "url": "https://datadiver-ru.github.io/lab.html#ascii-rose",
+        "technology": "JavaScript",
+        "status": "Эксперимент"
+      }
+    },
+    "dark-forest": {
+      "en": {
+        "name": "Dark Forest",
+        "description": "Lightning illuminates the forest behind the knights",
+        "url": "https://datadiver-ru.github.io/en/lab.html#dark-forest",
+        "technology": "Node.js",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "Dark Forest",
+        "description": "Молния освещает лес за спинами рыцарей",
+        "url": "https://datadiver-ru.github.io/lab.html#dark-forest",
+        "technology": "Node.js",
+        "status": "Эксперимент"
+      }
+    },
+    "creepy-eyes": {
+      "en": {
+        "name": "Creepy Eyes",
+        "description": "Eyes made of characters look around",
+        "url": "https://datadiver-ru.github.io/en/lab.html#creepy-eyes",
+        "technology": "JavaScript",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "Creepy Eyes",
+        "description": "Глаза из символов следят за движением",
+        "url": "https://datadiver-ru.github.io/lab.html#creepy-eyes",
+        "technology": "JavaScript",
+        "status": "Эксперимент"
+      }
+    },
+    "cathedral": {
+      "en": {
+        "name": "Cathedral",
+        "description": "Figures approach as the cathedral lights go out",
+        "url": "https://datadiver-ru.github.io/en/lab.html#cathedral",
+        "technology": "Node.js",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "Cathedral",
+        "description": "Фигуры в соборе приближаются, когда гаснет свет",
+        "url": "https://datadiver-ru.github.io/lab.html#cathedral",
+        "technology": "Node.js",
+        "status": "Эксперимент"
+      }
+    },
+    "familiar": {
+      "en": {
+        "name": "Familiar",
+        "description": "A desktop companion eats a file",
+        "url": "https://datadiver-ru.github.io/en/lab.html#familiar",
+        "technology": "Windows · C#",
+        "status": "Study"
+      },
+      "ru": {
+        "name": "Familiar",
+        "description": "Питомец на рабочем столе съедает файл",
+        "url": "https://datadiver-ru.github.io/lab.html#familiar",
+        "technology": "Windows · C#",
+        "status": "Эксперимент"
+      }
+    }
+  }
+}

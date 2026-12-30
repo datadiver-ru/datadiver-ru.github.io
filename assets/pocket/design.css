@@ -1,0 +1,22 @@
+.pocket-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:50px 0;gap:28px}
+.pocket-hero .phones{height:clamp(380px,42vw,590px);overflow:hidden;background:radial-gradient(ellipse,#314942,transparent 70%)}
+.pocket-hero .phones img{height:80%;top:8%}
+.pocket-hero .phones img+img{top:12%}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,4vw,68px)}
+.shots img,.wide-pocket{width:100%;border-radius:12px;border:1px solid var(--hair)}
+.shots a{color:var(--ink);font:clamp(17px,2vw,28px) Georgia,serif}
+.shots img{margin-bottom:16px;transition:translate .3s}
+.shots a:hover img{translate:0 -5px}
+.shots a:hover{text-decoration:none;color:var(--violet)}
+.shots p{font:16px/1.6 var(--sans);color:var(--ink-2)}
+.finder{margin:16px 0 32px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.finder input{min-width:0;flex:1 1 350px;background:#14121b;border:1px solid #675777;color:var(--platinum);padding:16px;font:18px var(--sans)}
+.finder output{font:15px var(--mono);color:var(--violet)}
+.finder[hidden],.register [hidden]{display:none}
+@media(max-width:740px){
+ .pocket-hero{grid-template-columns:1fr;padding-top:16px}
+ .pocket-hero .phones{height:min(100vw,450px)}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shots p{font-size:14px}
+ .shots a:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+}
